@@ -1,0 +1,1209 @@
+pax,date,event_id,ao,q
+Anchor,2027-01-02,E1,Downrange Green Level,0
+Biscuit,2027-01-02,E1,Downrange Green Level,0
+Cobbler,2027-01-02,E1,Downrange Green Level,0
+Dipstick,2027-01-02,E1,Downrange Green Level,1
+Flapjack,2027-01-02,E1,Downrange Green Level,0
+Biscuit,2027-01-02,E2,Swwingers,0
+Espresso,2027-01-02,E2,Swwingers,0
+Kazoo,2027-01-02,E2,Swwingers,1
+Anchor,2027-01-02,E3,Convergence,1
+Cobbler,2027-01-02,E3,Convergence,0
+Gumbo,2027-01-02,E3,Convergence,0
+Jukebox,2027-01-02,E3,Convergence,0
+Nacho,2027-01-02,E3,Convergence,0
+Anchor,2027-01-04,E4,Loch N Load,0
+Kazoo,2027-01-04,E4,Loch N Load,0
+Oyster,2027-01-04,E4,Loch N Load,1
+Cobbler,2027-01-04,E5,Point Break,0
+Dipstick,2027-01-04,E5,Point Break,0
+Hammock,2027-01-04,E5,Point Break,1
+Lasso,2027-01-04,E5,Point Break,0
+Cobbler,2027-01-04,E6,Just Ruck It,0
+Espresso,2027-01-04,E6,Just Ruck It,0
+Flapjack,2027-01-04,E6,Just Ruck It,0
+Gumbo,2027-01-04,E6,Just Ruck It,1
+Flapjack,2027-01-05,E7,Back In Black,0
+Gumbo,2027-01-05,E7,Back In Black,0
+Muffin,2027-01-05,E7,Back In Black,1
+Anchor,2027-01-05,E9,Mojo Dojo Casa House,0
+Biscuit,2027-01-05,E9,Mojo Dojo Casa House,1
+Hammock,2027-01-05,E9,Mojo Dojo Casa House,0
+Lasso,2027-01-05,E9,Mojo Dojo Casa House,0
+Biscuit,2027-01-06,E11,The Escalator,0
+Dipstick,2027-01-06,E11,The Escalator,1
+Flapjack,2027-01-06,E11,The Escalator,0
+Kazoo,2027-01-06,E11,The Escalator,0
+Muffin,2027-01-06,E11,The Escalator,0
+Nacho,2027-01-06,E11,The Escalator,0
+Anchor,2027-01-06,E12,Downrange Carpex,1
+Flapjack,2027-01-06,E12,Downrange Carpex,0
+Lasso,2027-01-06,E12,Downrange Carpex,0
+Anchor,2027-01-07,E13,Point Break,0
+Biscuit,2027-01-07,E13,Point Break,0
+Cobbler,2027-01-07,E13,Point Break,0
+Hammock,2027-01-07,E13,Point Break,0
+Kazoo,2027-01-07,E13,Point Break,0
+Lasso,2027-01-07,E13,Point Break,1
+Pickle,2027-01-07,E13,Point Break,0
+Anchor,2027-01-07,E14,Kryptonite,0
+Espresso,2027-01-07,E14,Kryptonite,1
+Gumbo,2027-01-07,E14,Kryptonite,0
+Jukebox,2027-01-07,E14,Kryptonite,0
+Biscuit,2027-01-08,E16,Loch N Load,0
+Dipstick,2027-01-08,E16,Loch N Load,0
+Gumbo,2027-01-08,E16,Loch N Load,1
+Kazoo,2027-01-08,E16,Loch N Load,0
+Anchor,2027-01-08,E17,Accelerator,0
+Hammock,2027-01-08,E17,Accelerator,1
+Muffin,2027-01-08,E17,Accelerator,0
+Anchor,2027-01-08,E18,Kryptonite,1
+Flapjack,2027-01-08,E18,Kryptonite,0
+Hammock,2027-01-08,E18,Kryptonite,0
+Cobbler,2027-01-09,E19,Flirtin' With Disaster,1
+Dipstick,2027-01-09,E19,Flirtin' With Disaster,0
+Espresso,2027-01-09,E19,Flirtin' With Disaster,0
+Flapjack,2027-01-09,E19,Flirtin' With Disaster,0
+Muffin,2027-01-09,E19,Flirtin' With Disaster,0
+Anchor,2027-01-09,E21,Hulkamania,0
+Gumbo,2027-01-09,E21,Hulkamania,0
+Jukebox,2027-01-09,E21,Hulkamania,1
+Muffin,2027-01-09,E21,Hulkamania,0
+Anchor,2027-01-11,E22,Downrange Peak City,0
+Espresso,2027-01-11,E22,Downrange Peak City,1
+Flapjack,2027-01-11,E22,Downrange Peak City,0
+Gumbo,2027-01-11,E22,Downrange Peak City,0
+Igloo,2027-01-11,E22,Downrange Peak City,0
+Muffin,2027-01-11,E22,Downrange Peak City,0
+Anchor,2027-01-11,E24,Stonecutters,0
+Biscuit,2027-01-11,E24,Stonecutters,0
+Dipstick,2027-01-11,E24,Stonecutters,0
+Espresso,2027-01-11,E24,Stonecutters,0
+Hammock,2027-01-11,E24,Stonecutters,1
+Igloo,2027-01-11,E24,Stonecutters,0
+Jukebox,2027-01-11,E24,Stonecutters,0
+Biscuit,2027-01-12,E25,Downrange Green Level,0
+Dipstick,2027-01-12,E25,Downrange Green Level,0
+Espresso,2027-01-12,E25,Downrange Green Level,1
+Flapjack,2027-01-12,E25,Downrange Green Level,0
+Gumbo,2027-01-12,E25,Downrange Green Level,0
+Igloo,2027-01-12,E25,Downrange Green Level,0
+Anchor,2027-01-12,E26,Downrange Peak City,0
+Biscuit,2027-01-12,E26,Downrange Peak City,0
+Cobbler,2027-01-12,E26,Downrange Peak City,0
+Gumbo,2027-01-12,E26,Downrange Peak City,0
+Quokka,2027-01-12,E26,Downrange Peak City,1
+Anchor,2027-01-13,E29,Downrange Green Level,0
+Dipstick,2027-01-13,E29,Downrange Green Level,1
+Espresso,2027-01-13,E29,Downrange Green Level,0
+Gumbo,2027-01-13,E29,Downrange Green Level,0
+Anchor,2027-01-14,E31,Just Dough It,0
+Dipstick,2027-01-14,E31,Just Dough It,1
+Espresso,2027-01-14,E31,Just Dough It,0
+Flapjack,2027-01-14,E31,Just Dough It,0
+Anchor,2027-01-14,E33,Downrange Carpex,0
+Biscuit,2027-01-14,E33,Downrange Carpex,1
+Espresso,2027-01-14,E33,Downrange Carpex,0
+Flapjack,2027-01-14,E33,Downrange Carpex,0
+Cobbler,2027-01-15,E34,Downrange Peak City,0
+Dipstick,2027-01-15,E34,Downrange Peak City,1
+Espresso,2027-01-15,E34,Downrange Peak City,0
+Hammock,2027-01-15,E34,Downrange Peak City,0
+Igloo,2027-01-15,E34,Downrange Peak City,0
+Biscuit,2027-01-15,E35,Accelerator,0
+Espresso,2027-01-15,E35,Accelerator,0
+Hammock,2027-01-15,E35,Accelerator,0
+Igloo,2027-01-15,E35,Accelerator,0
+Jukebox,2027-01-15,E35,Accelerator,1
+Lasso,2027-01-15,E35,Accelerator,0
+Pickle,2027-01-15,E35,Accelerator,0
+Biscuit,2027-01-15,E36,Five O'Clock Somewhere,1
+Cobbler,2027-01-15,E36,Five O'Clock Somewhere,0
+Dipstick,2027-01-15,E36,Five O'Clock Somewhere,0
+Flapjack,2027-01-15,E36,Five O'Clock Somewhere,0
+Gumbo,2027-01-15,E36,Five O'Clock Somewhere,0
+Hammock,2027-01-15,E36,Five O'Clock Somewhere,0
+Anchor,2027-01-16,E37,Downrange Carpex,0
+Cobbler,2027-01-16,E37,Downrange Carpex,0
+Dipstick,2027-01-16,E37,Downrange Carpex,1
+Espresso,2027-01-16,E37,Downrange Carpex,0
+Biscuit,2027-01-16,E38,Hulkamania,0
+Cobbler,2027-01-16,E38,Hulkamania,1
+Espresso,2027-01-16,E38,Hulkamania,0
+Jukebox,2027-01-16,E38,Hulkamania,0
+Kazoo,2027-01-16,E38,Hulkamania,0
+Lasso,2027-01-16,E38,Hulkamania,0
+Biscuit,2027-01-18,E40,Kryptonite,0
+Espresso,2027-01-18,E40,Kryptonite,0
+Jukebox,2027-01-18,E40,Kryptonite,1
+Biscuit,2027-01-18,E42,Point Break,0
+Cobbler,2027-01-18,E42,Point Break,0
+Dipstick,2027-01-18,E42,Point Break,0
+Flapjack,2027-01-18,E42,Point Break,0
+Kazoo,2027-01-18,E42,Point Break,1
+Anchor,2027-01-20,E46,Shepherd's Watch,1
+Biscuit,2027-01-20,E46,Shepherd's Watch,0
+Espresso,2027-01-20,E46,Shepherd's Watch,0
+Flapjack,2027-01-20,E46,Shepherd's Watch,0
+Gumbo,2027-01-20,E46,Shepherd's Watch,0
+Igloo,2027-01-20,E46,Shepherd's Watch,0
+Anchor,2027-01-20,E47,Slippery When Wet,0
+Flapjack,2027-01-20,E47,Slippery When Wet,0
+Gumbo,2027-01-20,E47,Slippery When Wet,1
+Hammock,2027-01-20,E47,Slippery When Wet,0
+Biscuit,2027-01-20,E48,Just Ruck It,0
+Dipstick,2027-01-20,E48,Just Ruck It,1
+Flapjack,2027-01-20,E48,Just Ruck It,0
+Anchor,2027-01-21,E49,Downrange Green Level,0
+Biscuit,2027-01-21,E49,Downrange Green Level,0
+Cobbler,2027-01-21,E49,Downrange Green Level,0
+Hammock,2027-01-21,E49,Downrange Green Level,1
+Oyster,2027-01-21,E49,Downrange Green Level,0
+Anchor,2027-01-21,E50,Hulkamania,0
+Biscuit,2027-01-21,E50,Hulkamania,1
+Gumbo,2027-01-21,E50,Hulkamania,0
+Igloo,2027-01-21,E50,Hulkamania,0
+Igloo,2027-01-22,E52,Back In Black,0
+Jukebox,2027-01-22,E52,Back In Black,1
+Kazoo,2027-01-22,E52,Back In Black,0
+Anchor,2027-01-22,E53,Mojo Dojo Casa House,0
+Cobbler,2027-01-22,E53,Mojo Dojo Casa House,0
+Dipstick,2027-01-22,E53,Mojo Dojo Casa House,1
+Jukebox,2027-01-22,E53,Mojo Dojo Casa House,0
+Anchor,2027-01-23,E55,Kryptonite,0
+Gumbo,2027-01-23,E55,Kryptonite,0
+Nacho,2027-01-23,E55,Kryptonite,1
+Biscuit,2027-01-23,E57,Thunderstruck,0
+Espresso,2027-01-23,E57,Thunderstruck,1
+Flapjack,2027-01-23,E57,Thunderstruck,0
+Lasso,2027-01-23,E57,Thunderstruck,0
+Oyster,2027-01-23,E57,Thunderstruck,0
+Dipstick,2027-01-25,E58,Stonecutters,1
+Flapjack,2027-01-25,E58,Stonecutters,0
+Igloo,2027-01-25,E58,Stonecutters,0
+Biscuit,2027-01-25,E59,Downrange Carpex,1
+Cobbler,2027-01-25,E59,Downrange Carpex,0
+Igloo,2027-01-25,E59,Downrange Carpex,0
+Biscuit,2027-01-25,E60,Shepherd's Watch,1
+Cobbler,2027-01-25,E60,Shepherd's Watch,0
+Espresso,2027-01-25,E60,Shepherd's Watch,0
+Quokka,2027-01-25,E60,Shepherd's Watch,0
+Flapjack,2027-01-26,E62,Thunderstruck,0
+Gumbo,2027-01-26,E62,Thunderstruck,0
+Hammock,2027-01-26,E62,Thunderstruck,1
+Anchor,2027-01-26,E63,The Escalator,0
+Cobbler,2027-01-26,E63,The Escalator,1
+Dipstick,2027-01-26,E63,The Escalator,0
+Kazoo,2027-01-26,E63,The Escalator,0
+Anchor,2027-01-27,E65,Downrange Peak City,0
+Hammock,2027-01-27,E65,Downrange Peak City,1
+Jukebox,2027-01-27,E65,Downrange Peak City,0
+Anchor,2027-01-28,E68,Convergence,1
+Biscuit,2027-01-28,E68,Convergence,0
+Dipstick,2027-01-28,E68,Convergence,0
+Espresso,2027-01-28,E68,Convergence,0
+Jukebox,2027-01-28,E68,Convergence,0
+Nacho,2027-01-28,E68,Convergence,0
+Biscuit,2027-01-28,E69,Point Break,1
+Hammock,2027-01-28,E69,Point Break,0
+Igloo,2027-01-28,E69,Point Break,0
+Kazoo,2027-01-28,E69,Point Break,0
+Dipstick,2027-01-29,E70,88MPH,0
+Hammock,2027-01-29,E70,88MPH,1
+Muffin,2027-01-29,E70,88MPH,0
+Anchor,2027-01-29,E71,Hulkamania,0
+Flapjack,2027-01-29,E71,Hulkamania,0
+Jukebox,2027-01-29,E71,Hulkamania,1
+Lasso,2027-01-29,E71,Hulkamania,0
+Flapjack,2027-01-29,E72,Point Break,0
+Jukebox,2027-01-29,E72,Point Break,1
+Kazoo,2027-01-29,E72,Point Break,0
+Cobbler,2027-01-30,E73,Downrange Green Level,0
+Gumbo,2027-01-30,E73,Downrange Green Level,0
+Hammock,2027-01-30,E73,Downrange Green Level,0
+Muffin,2027-01-30,E73,Downrange Green Level,1
+Anchor,2027-01-30,E75,Swwingers,0
+Cobbler,2027-01-30,E75,Swwingers,0
+Dipstick,2027-01-30,E75,Swwingers,0
+Espresso,2027-01-30,E75,Swwingers,0
+Nacho,2027-01-30,E75,Swwingers,1
+Anchor,2027-02-01,E76,Just Ruck It,0
+Cobbler,2027-02-01,E76,Just Ruck It,0
+Dipstick,2027-02-01,E76,Just Ruck It,1
+Flapjack,2027-02-01,E76,Just Ruck It,0
+Igloo,2027-02-01,E76,Just Ruck It,0
+Muffin,2027-02-01,E76,Just Ruck It,0
+Anchor,2027-02-01,E77,Shepherd's Watch,1
+Biscuit,2027-02-01,E77,Shepherd's Watch,0
+Cobbler,2027-02-01,E77,Shepherd's Watch,0
+Espresso,2027-02-01,E77,Shepherd's Watch,0
+Jukebox,2027-02-01,E77,Shepherd's Watch,0
+Cobbler,2027-02-01,E78,Just Dough It,0
+Dipstick,2027-02-01,E78,Just Dough It,1
+Hammock,2027-02-01,E78,Just Dough It,0
+Igloo,2027-02-01,E78,Just Dough It,0
+Anchor,2027-02-02,E79,Just Ruck It,0
+Biscuit,2027-02-02,E79,Just Ruck It,0
+Cobbler,2027-02-02,E79,Just Ruck It,0
+Dipstick,2027-02-02,E79,Just Ruck It,0
+Lasso,2027-02-02,E79,Just Ruck It,0
+Nacho,2027-02-02,E79,Just Ruck It,1
+Espresso,2027-02-02,E80,Loch N Load,0
+Gumbo,2027-02-02,E80,Loch N Load,1
+Muffin,2027-02-02,E80,Loch N Load,0
+Anchor,2027-02-02,E81,The Escalator,0
+Espresso,2027-02-02,E81,The Escalator,1
+Gumbo,2027-02-02,E81,The Escalator,0
+Jukebox,2027-02-02,E81,The Escalator,0
+Muffin,2027-02-02,E81,The Escalator,0
+Pickle,2027-02-02,E81,The Escalator,0
+Cobbler,2027-02-03,E83,Back In Black,1
+Dipstick,2027-02-03,E83,Back In Black,0
+Espresso,2027-02-03,E83,Back In Black,0
+Flapjack,2027-02-03,E83,Back In Black,0
+Anchor,2027-02-04,E85,Hulkamania,0
+Biscuit,2027-02-04,E85,Hulkamania,1
+Gumbo,2027-02-04,E85,Hulkamania,0
+Quokka,2027-02-04,E85,Hulkamania,0
+Biscuit,2027-02-04,E86,88MPH,0
+Flapjack,2027-02-04,E86,88MPH,0
+Gumbo,2027-02-04,E86,88MPH,1
+Igloo,2027-02-04,E86,88MPH,0
+Biscuit,2027-02-04,E87,Shepherd's Watch,0
+Dipstick,2027-02-04,E87,Shepherd's Watch,0
+Espresso,2027-02-04,E87,Shepherd's Watch,0
+Lasso,2027-02-04,E87,Shepherd's Watch,0
+Muffin,2027-02-04,E87,Shepherd's Watch,1
+Espresso,2027-02-05,E88,88MPH,0
+Hammock,2027-02-05,E88,88MPH,1
+Jukebox,2027-02-05,E88,88MPH,0
+Anchor,2027-02-05,E89,Downrange Green Level,0
+Cobbler,2027-02-05,E89,Downrange Green Level,1
+Hammock,2027-02-05,E89,Downrange Green Level,0
+Biscuit,2027-02-05,E90,Point Break,1
+Gumbo,2027-02-05,E90,Point Break,0
+Hammock,2027-02-05,E90,Point Break,0
+Espresso,2027-02-06,E91,Accelerator,1
+Jukebox,2027-02-06,E91,Accelerator,0
+Kazoo,2027-02-06,E91,Accelerator,0
+Lasso,2027-02-06,E91,Accelerator,0
+Espresso,2027-02-06,E93,Convergence,0
+Flapjack,2027-02-06,E93,Convergence,0
+Hammock,2027-02-06,E93,Convergence,1
+Oyster,2027-02-06,E93,Convergence,0
+Espresso,2027-02-08,E94,88MPH,0
+Igloo,2027-02-08,E94,88MPH,1
+Lasso,2027-02-08,E94,88MPH,0
+Muffin,2027-02-08,E94,88MPH,0
+Anchor,2027-02-08,E95,Hulkamania,0
+Igloo,2027-02-08,E95,Hulkamania,0
+Kazoo,2027-02-08,E95,Hulkamania,1
+Pickle,2027-02-08,E95,Hulkamania,0
+Anchor,2027-02-08,E96,Thunderstruck,1
+Cobbler,2027-02-08,E96,Thunderstruck,0
+Dipstick,2027-02-08,E96,Thunderstruck,0
+Anchor,2027-02-09,E97,Hulkamania,0
+Biscuit,2027-02-09,E97,Hulkamania,0
+Espresso,2027-02-09,E97,Hulkamania,0
+Flapjack,2027-02-09,E97,Hulkamania,0
+Gumbo,2027-02-09,E97,Hulkamania,0
+Hammock,2027-02-09,E97,Hulkamania,1
+Cobbler,2027-02-09,E98,Accelerator,0
+Espresso,2027-02-09,E98,Accelerator,0
+Muffin,2027-02-09,E98,Accelerator,1
+Biscuit,2027-02-09,E99,Flirtin' With Disaster,1
+Cobbler,2027-02-09,E99,Flirtin' With Disaster,0
+Flapjack,2027-02-09,E99,Flirtin' With Disaster,0
+Muffin,2027-02-09,E99,Flirtin' With Disaster,0
+Anchor,2027-02-10,E100,Just Dough It,0
+Biscuit,2027-02-10,E100,Just Dough It,0
+Gumbo,2027-02-10,E100,Just Dough It,0
+Igloo,2027-02-10,E100,Just Dough It,0
+Jukebox,2027-02-10,E100,Just Dough It,1
+Anchor,2027-02-10,E101,Shepherd's Watch,0
+Cobbler,2027-02-10,E101,Shepherd's Watch,0
+Flapjack,2027-02-10,E101,Shepherd's Watch,1
+Cobbler,2027-02-10,E102,The Escalator,0
+Espresso,2027-02-10,E102,The Escalator,0
+Gumbo,2027-02-10,E102,The Escalator,0
+Hammock,2027-02-10,E102,The Escalator,1
+Jukebox,2027-02-10,E102,The Escalator,0
+Lasso,2027-02-10,E102,The Escalator,0
+Anchor,2027-02-11,E104,Point Break,0
+Biscuit,2027-02-11,E104,Point Break,0
+Flapjack,2027-02-11,E104,Point Break,1
+Igloo,2027-02-11,E104,Point Break,0
+Kazoo,2027-02-11,E104,Point Break,0
+Oyster,2027-02-11,E104,Point Break,0
+Anchor,2027-02-11,E105,Downrange Peak City,0
+Cobbler,2027-02-11,E105,Downrange Peak City,0
+Dipstick,2027-02-11,E105,Downrange Peak City,1
+Espresso,2027-02-11,E105,Downrange Peak City,0
+Anchor,2027-02-12,E106,88MPH,0
+Biscuit,2027-02-12,E106,88MPH,1
+Hammock,2027-02-12,E106,88MPH,0
+Biscuit,2027-02-12,E108,Downrange Carpex,0
+Cobbler,2027-02-12,E108,Downrange Carpex,0
+Muffin,2027-02-12,E108,Downrange Carpex,1
+Biscuit,2027-02-13,E110,Swwingers,0
+Flapjack,2027-02-13,E110,Swwingers,0
+Gumbo,2027-02-13,E110,Swwingers,1
+Anchor,2027-02-13,E111,Convergence,1
+Dipstick,2027-02-13,E111,Convergence,0
+Hammock,2027-02-13,E111,Convergence,0
+Igloo,2027-02-13,E111,Convergence,0
+Lasso,2027-02-13,E111,Convergence,0
+Biscuit,2027-02-15,E113,Point Break,0
+Cobbler,2027-02-15,E113,Point Break,0
+Dipstick,2027-02-15,E113,Point Break,0
+Espresso,2027-02-15,E113,Point Break,0
+Hammock,2027-02-15,E113,Point Break,1
+Anchor,2027-02-15,E114,Downrange Peak City,0
+Dipstick,2027-02-15,E114,Downrange Peak City,1
+Espresso,2027-02-15,E114,Downrange Peak City,0
+Jukebox,2027-02-15,E114,Downrange Peak City,0
+Muffin,2027-02-15,E114,Downrange Peak City,0
+Anchor,2027-02-16,E116,Mojo Dojo Casa House,0
+Biscuit,2027-02-16,E116,Mojo Dojo Casa House,0
+Dipstick,2027-02-16,E116,Mojo Dojo Casa House,1
+Flapjack,2027-02-16,E116,Mojo Dojo Casa House,0
+Lasso,2027-02-16,E116,Mojo Dojo Casa House,0
+Biscuit,2027-02-16,E117,Just Ruck It,0
+Cobbler,2027-02-16,E117,Just Ruck It,0
+Lasso,2027-02-16,E117,Just Ruck It,1
+Anchor,2027-02-17,E119,Downrange Peak City,1
+Dipstick,2027-02-17,E119,Downrange Peak City,0
+Igloo,2027-02-17,E119,Downrange Peak City,0
+Lasso,2027-02-17,E119,Downrange Peak City,0
+Anchor,2027-02-17,E120,Just Ruck It,0
+Cobbler,2027-02-17,E120,Just Ruck It,1
+Pickle,2027-02-17,E120,Just Ruck It,0
+Anchor,2027-02-18,E121,Five O'Clock Somewhere,0
+Cobbler,2027-02-18,E121,Five O'Clock Somewhere,0
+Flapjack,2027-02-18,E121,Five O'Clock Somewhere,1
+Biscuit,2027-02-18,E122,Slippery When Wet,0
+Dipstick,2027-02-18,E122,Slippery When Wet,1
+Flapjack,2027-02-18,E122,Slippery When Wet,0
+Gumbo,2027-02-18,E122,Slippery When Wet,0
+Cobbler,2027-02-18,E123,Jack It Up,1
+Flapjack,2027-02-18,E123,Jack It Up,0
+Muffin,2027-02-18,E123,Jack It Up,0
+Biscuit,2027-02-19,E125,Mojo Dojo Casa House,0
+Cobbler,2027-02-19,E125,Mojo Dojo Casa House,0
+Dipstick,2027-02-19,E125,Mojo Dojo Casa House,0
+Igloo,2027-02-19,E125,Mojo Dojo Casa House,0
+Jukebox,2027-02-19,E125,Mojo Dojo Casa House,1
+Anchor,2027-02-19,E126,Loch N Load,0
+Dipstick,2027-02-19,E126,Loch N Load,0
+Gumbo,2027-02-19,E126,Loch N Load,0
+Hammock,2027-02-19,E126,Loch N Load,0
+Kazoo,2027-02-19,E126,Loch N Load,1
+Lasso,2027-02-19,E126,Loch N Load,0
+Cobbler,2027-02-20,E129,88MPH,0
+Dipstick,2027-02-20,E129,88MPH,0
+Flapjack,2027-02-20,E129,88MPH,1
+Anchor,2027-02-22,E130,Point Break,1
+Espresso,2027-02-22,E130,Point Break,0
+Hammock,2027-02-22,E130,Point Break,0
+Nacho,2027-02-22,E130,Point Break,0
+Rodeo,2027-02-22,E130,Point Break,0
+Anchor,2027-02-22,E132,Just Ruck It,0
+Biscuit,2027-02-22,E132,Just Ruck It,0
+Flapjack,2027-02-22,E132,Just Ruck It,0
+Igloo,2027-02-22,E132,Just Ruck It,0
+Oyster,2027-02-22,E132,Just Ruck It,1
+Cobbler,2027-02-23,E133,Loch N Load,1
+Espresso,2027-02-23,E133,Loch N Load,0
+Flapjack,2027-02-23,E133,Loch N Load,0
+Biscuit,2027-02-23,E134,Mojo Dojo Casa House,1
+Dipstick,2027-02-23,E134,Mojo Dojo Casa House,0
+Flapjack,2027-02-23,E134,Mojo Dojo Casa House,0
+Lasso,2027-02-23,E134,Mojo Dojo Casa House,0
+Anchor,2027-02-23,E135,Downrange Green Level,0
+Dipstick,2027-02-23,E135,Downrange Green Level,1
+Espresso,2027-02-23,E135,Downrange Green Level,0
+Gumbo,2027-02-24,E136,Back In Black,0
+Kazoo,2027-02-24,E136,Back In Black,0
+Pickle,2027-02-24,E136,Back In Black,1
+Anchor,2027-02-24,E138,Swwingers,0
+Cobbler,2027-02-24,E138,Swwingers,0
+Flapjack,2027-02-24,E138,Swwingers,1
+Cobbler,2027-02-25,E139,Downrange Carpex,1
+Hammock,2027-02-25,E139,Downrange Carpex,0
+Jukebox,2027-02-25,E139,Downrange Carpex,0
+Muffin,2027-02-25,E139,Downrange Carpex,0
+Nacho,2027-02-25,E139,Downrange Carpex,0
+Anchor,2027-02-25,E140,Slippery When Wet,0
+Cobbler,2027-02-25,E140,Slippery When Wet,1
+Gumbo,2027-02-25,E140,Slippery When Wet,0
+Lasso,2027-02-25,E140,Slippery When Wet,0
+Biscuit,2027-02-25,E141,Back In Black,0
+Gumbo,2027-02-25,E141,Back In Black,0
+Hammock,2027-02-25,E141,Back In Black,1
+Biscuit,2027-02-26,E143,Loch N Load,0
+Flapjack,2027-02-26,E143,Loch N Load,1
+Lasso,2027-02-26,E143,Loch N Load,0
+Anchor,2027-02-26,E144,Downrange Green Level,1
+Biscuit,2027-02-26,E144,Downrange Green Level,0
+Espresso,2027-02-26,E144,Downrange Green Level,0
+Anchor,2027-02-27,E145,Slippery When Wet,0
+Cobbler,2027-02-27,E145,Slippery When Wet,1
+Igloo,2027-02-27,E145,Slippery When Wet,0
+Anchor,2027-02-27,E146,Just Ruck It,0
+Biscuit,2027-02-27,E146,Just Ruck It,0
+Espresso,2027-02-27,E146,Just Ruck It,1
+Igloo,2027-02-27,E146,Just Ruck It,0
+Jukebox,2027-02-27,E146,Just Ruck It,0
+Biscuit,2027-02-27,E147,Downrange Carpex,0
+Cobbler,2027-02-27,E147,Downrange Carpex,0
+Dipstick,2027-02-27,E147,Downrange Carpex,0
+Espresso,2027-02-27,E147,Downrange Carpex,0
+Flapjack,2027-02-27,E147,Downrange Carpex,0
+Hammock,2027-02-27,E147,Downrange Carpex,1
+Lasso,2027-02-27,E147,Downrange Carpex,0
+Jukebox,2027-03-01,E148,Downrange Carpex,0
+Lasso,2027-03-01,E148,Downrange Carpex,1
+Nacho,2027-03-01,E148,Downrange Carpex,0
+Anchor,2027-03-01,E149,Point Break,1
+Dipstick,2027-03-01,E149,Point Break,0
+Gumbo,2027-03-01,E149,Point Break,0
+Igloo,2027-03-01,E149,Point Break,0
+Anchor,2027-03-01,E150,Just Dough It,1
+Biscuit,2027-03-01,E150,Just Dough It,0
+Dipstick,2027-03-01,E150,Just Dough It,0
+Gumbo,2027-03-01,E150,Just Dough It,0
+Jukebox,2027-03-01,E150,Just Dough It,0
+Biscuit,2027-03-02,E151,Shepherd's Watch,1
+Espresso,2027-03-02,E151,Shepherd's Watch,0
+Hammock,2027-03-02,E151,Shepherd's Watch,0
+Oyster,2027-03-02,E151,Shepherd's Watch,0
+Anchor,2027-03-02,E152,88MPH,0
+Igloo,2027-03-02,E152,88MPH,0
+Jukebox,2027-03-02,E152,88MPH,0
+Muffin,2027-03-02,E152,88MPH,1
+Nacho,2027-03-02,E152,88MPH,0
+Anchor,2027-03-02,E153,Swwingers,0
+Cobbler,2027-03-02,E153,Swwingers,0
+Jukebox,2027-03-02,E153,Swwingers,1
+Anchor,2027-03-03,E155,Shepherd's Watch,0
+Cobbler,2027-03-03,E155,Shepherd's Watch,1
+Dipstick,2027-03-03,E155,Shepherd's Watch,0
+Flapjack,2027-03-03,E155,Shepherd's Watch,0
+Gumbo,2027-03-03,E155,Shepherd's Watch,0
+Hammock,2027-03-03,E155,Shepherd's Watch,0
+Igloo,2027-03-03,E155,Shepherd's Watch,0
+Kazoo,2027-03-03,E155,Shepherd's Watch,0
+Cobbler,2027-03-04,E157,Downrange Green Level,0
+Espresso,2027-03-04,E157,Downrange Green Level,0
+Gumbo,2027-03-04,E157,Downrange Green Level,0
+Hammock,2027-03-04,E157,Downrange Green Level,1
+Oyster,2027-03-04,E157,Downrange Green Level,0
+Anchor,2027-03-04,E159,Swwingers,0
+Biscuit,2027-03-04,E159,Swwingers,0
+Gumbo,2027-03-04,E159,Swwingers,0
+Igloo,2027-03-04,E159,Swwingers,1
+Anchor,2027-03-05,E161,88MPH,0
+Dipstick,2027-03-05,E161,88MPH,1
+Muffin,2027-03-05,E161,88MPH,0
+Anchor,2027-03-06,E163,Thunderstruck,0
+Kazoo,2027-03-06,E163,Thunderstruck,1
+Nacho,2027-03-06,E163,Thunderstruck,0
+Espresso,2027-03-08,E167,Point Break,1
+Igloo,2027-03-08,E167,Point Break,0
+Kazoo,2027-03-08,E167,Point Break,0
+Biscuit,2027-03-08,E168,Kryptonite,0
+Dipstick,2027-03-08,E168,Kryptonite,0
+Flapjack,2027-03-08,E168,Kryptonite,0
+Gumbo,2027-03-08,E168,Kryptonite,1
+Igloo,2027-03-08,E168,Kryptonite,0
+Cobbler,2027-03-09,E170,Five O'Clock Somewhere,0
+Flapjack,2027-03-09,E170,Five O'Clock Somewhere,0
+Hammock,2027-03-09,E170,Five O'Clock Somewhere,1
+Biscuit,2027-03-09,E171,Mojo Dojo Casa House,0
+Cobbler,2027-03-09,E171,Mojo Dojo Casa House,0
+Flapjack,2027-03-09,E171,Mojo Dojo Casa House,0
+Kazoo,2027-03-09,E171,Mojo Dojo Casa House,1
+Gumbo,2027-03-10,E174,Kryptonite,0
+Lasso,2027-03-10,E174,Kryptonite,0
+Muffin,2027-03-10,E174,Kryptonite,1
+Anchor,2027-03-11,E175,Five O'Clock Somewhere,0
+Espresso,2027-03-11,E175,Five O'Clock Somewhere,1
+Igloo,2027-03-11,E175,Five O'Clock Somewhere,0
+Anchor,2027-03-11,E176,Shepherd's Watch,0
+Cobbler,2027-03-11,E176,Shepherd's Watch,0
+Espresso,2027-03-11,E176,Shepherd's Watch,0
+Muffin,2027-03-11,E176,Shepherd's Watch,1
+Biscuit,2027-03-11,E177,88MPH,1
+Cobbler,2027-03-11,E177,88MPH,0
+Flapjack,2027-03-11,E177,88MPH,0
+Biscuit,2027-03-12,E178,Convergence,1
+Cobbler,2027-03-12,E178,Convergence,0
+Hammock,2027-03-12,E178,Convergence,0
+Oyster,2027-03-12,E178,Convergence,0
+Biscuit,2027-03-12,E180,Swwingers,0
+Flapjack,2027-03-12,E180,Swwingers,1
+Hammock,2027-03-12,E180,Swwingers,0
+Muffin,2027-03-12,E180,Swwingers,0
+Nacho,2027-03-12,E180,Swwingers,0
+Rodeo,2027-03-12,E180,Swwingers,0
+Anchor,2027-03-13,E181,Swwingers,0
+Biscuit,2027-03-13,E181,Swwingers,0
+Lasso,2027-03-13,E181,Swwingers,1
+Biscuit,2027-03-13,E182,Five O'Clock Somewhere,0
+Espresso,2027-03-13,E182,Five O'Clock Somewhere,0
+Flapjack,2027-03-13,E182,Five O'Clock Somewhere,0
+Gumbo,2027-03-13,E182,Five O'Clock Somewhere,1
+Hammock,2027-03-13,E182,Five O'Clock Somewhere,0
+Igloo,2027-03-13,E182,Five O'Clock Somewhere,0
+Jukebox,2027-03-13,E182,Five O'Clock Somewhere,0
+Oyster,2027-03-13,E182,Five O'Clock Somewhere,0
+Anchor,2027-03-13,E183,Downrange Green Level,0
+Biscuit,2027-03-13,E183,Downrange Green Level,1
+Cobbler,2027-03-13,E183,Downrange Green Level,0
+Pickle,2027-03-13,E183,Downrange Green Level,0
+Biscuit,2027-03-15,E184,Shepherd's Watch,0
+Espresso,2027-03-15,E184,Shepherd's Watch,1
+Lasso,2027-03-15,E184,Shepherd's Watch,0
+Cobbler,2027-03-15,E185,Stonecutters,0
+Espresso,2027-03-15,E185,Stonecutters,1
+Gumbo,2027-03-15,E185,Stonecutters,0
+Igloo,2027-03-15,E185,Stonecutters,0
+Nacho,2027-03-15,E185,Stonecutters,0
+Anchor,2027-03-15,E186,Flirtin' With Disaster,0
+Espresso,2027-03-15,E186,Flirtin' With Disaster,0
+Igloo,2027-03-15,E186,Flirtin' With Disaster,1
+Biscuit,2027-03-16,E188,Convergence,0
+Cobbler,2027-03-16,E188,Convergence,1
+Espresso,2027-03-16,E188,Convergence,0
+Jukebox,2027-03-16,E188,Convergence,0
+Kazoo,2027-03-16,E188,Convergence,0
+Cobbler,2027-03-16,E189,Just Dough It,0
+Dipstick,2027-03-16,E189,Just Dough It,0
+Igloo,2027-03-16,E189,Just Dough It,1
+Jukebox,2027-03-16,E189,Just Dough It,0
+Anchor,2027-03-17,E190,Thunderstruck,0
+Biscuit,2027-03-17,E190,Thunderstruck,0
+Flapjack,2027-03-17,E190,Thunderstruck,0
+Lasso,2027-03-17,E190,Thunderstruck,1
+Anchor,2027-03-17,E191,Kryptonite,0
+Espresso,2027-03-17,E191,Kryptonite,1
+Igloo,2027-03-17,E191,Kryptonite,0
+Anchor,2027-03-18,E194,Shepherd's Watch,0
+Dipstick,2027-03-18,E194,Shepherd's Watch,0
+Espresso,2027-03-18,E194,Shepherd's Watch,0
+Flapjack,2027-03-18,E194,Shepherd's Watch,0
+Gumbo,2027-03-18,E194,Shepherd's Watch,1
+Anchor,2027-03-19,E198,Flirtin' With Disaster,1
+Espresso,2027-03-19,E198,Flirtin' With Disaster,0
+Gumbo,2027-03-19,E198,Flirtin' With Disaster,0
+Kazoo,2027-03-19,E198,Flirtin' With Disaster,0
+Anchor,2027-03-20,E199,Slippery When Wet,0
+Dipstick,2027-03-20,E199,Slippery When Wet,1
+Gumbo,2027-03-20,E199,Slippery When Wet,0
+Kazoo,2027-03-20,E199,Slippery When Wet,0
+Oyster,2027-03-20,E199,Slippery When Wet,0
+Anchor,2027-03-22,E202,88MPH,0
+Dipstick,2027-03-22,E202,88MPH,0
+Espresso,2027-03-22,E202,88MPH,0
+Nacho,2027-03-22,E202,88MPH,1
+Biscuit,2027-03-22,E203,Downrange Peak City,0
+Dipstick,2027-03-22,E203,Downrange Peak City,0
+Espresso,2027-03-22,E203,Downrange Peak City,1
+Anchor,2027-03-22,E204,Thunderstruck,1
+Dipstick,2027-03-22,E204,Thunderstruck,0
+Muffin,2027-03-22,E204,Thunderstruck,0
+Anchor,2027-03-23,E205,Hulkamania,0
+Cobbler,2027-03-23,E205,Hulkamania,0
+Flapjack,2027-03-23,E205,Hulkamania,0
+Hammock,2027-03-23,E205,Hulkamania,0
+Jukebox,2027-03-23,E205,Hulkamania,0
+Kazoo,2027-03-23,E205,Hulkamania,1
+Biscuit,2027-03-23,E207,Swwingers,0
+Espresso,2027-03-23,E207,Swwingers,0
+Hammock,2027-03-23,E207,Swwingers,1
+Muffin,2027-03-23,E207,Swwingers,0
+Dipstick,2027-03-24,E210,Accelerator,1
+Gumbo,2027-03-24,E210,Accelerator,0
+Igloo,2027-03-24,E210,Accelerator,0
+Jukebox,2027-03-24,E210,Accelerator,0
+Dipstick,2027-03-25,E211,Loch N Load,1
+Espresso,2027-03-25,E211,Loch N Load,0
+Flapjack,2027-03-25,E211,Loch N Load,0
+Igloo,2027-03-25,E211,Loch N Load,0
+Jukebox,2027-03-25,E211,Loch N Load,0
+Biscuit,2027-03-25,E213,Point Break,0
+Cobbler,2027-03-25,E213,Point Break,1
+Espresso,2027-03-25,E213,Point Break,0
+Gumbo,2027-03-25,E213,Point Break,0
+Muffin,2027-03-25,E213,Point Break,0
+Cobbler,2027-03-26,E215,Just Ruck It,1
+Espresso,2027-03-26,E215,Just Ruck It,0
+Flapjack,2027-03-26,E215,Just Ruck It,0
+Gumbo,2027-03-26,E215,Just Ruck It,0
+Igloo,2027-03-26,E215,Just Ruck It,0
+Biscuit,2027-03-26,E216,88MPH,0
+Espresso,2027-03-26,E216,88MPH,1
+Oyster,2027-03-26,E216,88MPH,0
+Cobbler,2027-03-27,E217,Thunderstruck,0
+Flapjack,2027-03-27,E217,Thunderstruck,1
+Hammock,2027-03-27,E217,Thunderstruck,0
+Kazoo,2027-03-27,E217,Thunderstruck,0
+Anchor,2027-03-27,E219,Just Ruck It,1
+Dipstick,2027-03-27,E219,Just Ruck It,0
+Muffin,2027-03-27,E219,Just Ruck It,0
+Anchor,2027-03-29,E220,Stonecutters,0
+Biscuit,2027-03-29,E220,Stonecutters,0
+Espresso,2027-03-29,E220,Stonecutters,1
+Jukebox,2027-03-29,E220,Stonecutters,0
+Kazoo,2027-03-29,E220,Stonecutters,0
+Anchor,2027-03-29,E221,Downrange Peak City,0
+Biscuit,2027-03-29,E221,Downrange Peak City,0
+Hammock,2027-03-29,E221,Downrange Peak City,1
+Biscuit,2027-03-29,E222,Hulkamania,0
+Cobbler,2027-03-29,E222,Hulkamania,0
+Gumbo,2027-03-29,E222,Hulkamania,0
+Jukebox,2027-03-29,E222,Hulkamania,1
+Anchor,2027-03-30,E223,Jack It Up,1
+Biscuit,2027-03-30,E223,Jack It Up,0
+Kazoo,2027-03-30,E223,Jack It Up,0
+Muffin,2027-03-30,E223,Jack It Up,0
+Oyster,2027-03-30,E223,Jack It Up,0
+Dipstick,2027-03-30,E224,Accelerator,1
+Flapjack,2027-03-30,E224,Accelerator,0
+Igloo,2027-03-30,E224,Accelerator,0
+Cobbler,2027-03-31,E226,Slippery When Wet,0
+Gumbo,2027-03-31,E226,Slippery When Wet,0
+Igloo,2027-03-31,E226,Slippery When Wet,0
+Kazoo,2027-03-31,E226,Slippery When Wet,1
+Oyster,2027-03-31,E226,Slippery When Wet,0
+Anchor,2027-03-31,E228,88MPH,0
+Gumbo,2027-03-31,E228,88MPH,1
+Kazoo,2027-03-31,E228,88MPH,0
+Cobbler,2027-04-01,E229,Point Break,0
+Dipstick,2027-04-01,E229,Point Break,0
+Hammock,2027-04-01,E229,Point Break,1
+Biscuit,2027-04-01,E231,Downrange Green Level,0
+Cobbler,2027-04-01,E231,Downrange Green Level,0
+Jukebox,2027-04-01,E231,Downrange Green Level,1
+Lasso,2027-04-01,E231,Downrange Green Level,0
+Biscuit,2027-04-02,E232,Mojo Dojo Casa House,1
+Espresso,2027-04-02,E232,Mojo Dojo Casa House,0
+Flapjack,2027-04-02,E232,Mojo Dojo Casa House,0
+Biscuit,2027-04-03,E236,Shepherd's Watch,0
+Cobbler,2027-04-03,E236,Shepherd's Watch,0
+Espresso,2027-04-03,E236,Shepherd's Watch,0
+Flapjack,2027-04-03,E236,Shepherd's Watch,0
+Jukebox,2027-04-03,E236,Shepherd's Watch,1
+Flapjack,2027-04-05,E238,Convergence,0
+Kazoo,2027-04-05,E238,Convergence,0
+Pickle,2027-04-05,E238,Convergence,1
+Biscuit,2027-04-05,E240,Swwingers,1
+Espresso,2027-04-05,E240,Swwingers,0
+Gumbo,2027-04-05,E240,Swwingers,0
+Anchor,2027-04-06,E243,Flirtin' With Disaster,0
+Biscuit,2027-04-06,E243,Flirtin' With Disaster,0
+Gumbo,2027-04-06,E243,Flirtin' With Disaster,1
+Oyster,2027-04-06,E243,Flirtin' With Disaster,0
+Anchor,2027-04-07,E244,Accelerator,1
+Gumbo,2027-04-07,E244,Accelerator,0
+Hammock,2027-04-07,E244,Accelerator,0
+Jukebox,2027-04-07,E244,Accelerator,0
+Cobbler,2027-04-07,E245,Five O'Clock Somewhere,0
+Flapjack,2027-04-07,E245,Five O'Clock Somewhere,1
+Nacho,2027-04-07,E245,Five O'Clock Somewhere,0
+Anchor,2027-04-07,E246,The Escalator,1
+Biscuit,2027-04-07,E246,The Escalator,0
+Dipstick,2027-04-07,E246,The Escalator,0
+Espresso,2027-04-07,E246,The Escalator,0
+Flapjack,2027-04-07,E246,The Escalator,0
+Anchor,2027-04-08,E247,Swwingers,0
+Cobbler,2027-04-08,E247,Swwingers,1
+Espresso,2027-04-08,E247,Swwingers,0
+Biscuit,2027-04-08,E248,Slippery When Wet,1
+Espresso,2027-04-08,E248,Slippery When Wet,0
+Flapjack,2027-04-08,E248,Slippery When Wet,0
+Gumbo,2027-04-08,E248,Slippery When Wet,0
+Kazoo,2027-04-08,E248,Slippery When Wet,0
+Oyster,2027-04-08,E248,Slippery When Wet,0
+Anchor,2027-04-08,E249,Flirtin' With Disaster,0
+Cobbler,2027-04-08,E249,Flirtin' With Disaster,0
+Dipstick,2027-04-08,E249,Flirtin' With Disaster,0
+Espresso,2027-04-08,E249,Flirtin' With Disaster,0
+Igloo,2027-04-08,E249,Flirtin' With Disaster,1
+Jukebox,2027-04-08,E249,Flirtin' With Disaster,0
+Anchor,2027-04-09,E250,Just Ruck It,0
+Biscuit,2027-04-09,E250,Just Ruck It,0
+Cobbler,2027-04-09,E250,Just Ruck It,0
+Dipstick,2027-04-09,E250,Just Ruck It,1
+Espresso,2027-04-09,E250,Just Ruck It,0
+Gumbo,2027-04-09,E250,Just Ruck It,0
+Anchor,2027-04-10,E254,Jack It Up,0
+Biscuit,2027-04-10,E254,Jack It Up,0
+Cobbler,2027-04-10,E254,Jack It Up,1
+Gumbo,2027-04-10,E254,Jack It Up,0
+Jukebox,2027-04-10,E254,Jack It Up,0
+Anchor,2027-04-10,E255,The Escalator,0
+Muffin,2027-04-10,E255,The Escalator,1
+Nacho,2027-04-10,E255,The Escalator,0
+Dipstick,2027-04-12,E256,Downrange Carpex,0
+Espresso,2027-04-12,E256,Downrange Carpex,1
+Gumbo,2027-04-12,E256,Downrange Carpex,0
+Hammock,2027-04-12,E256,Downrange Carpex,0
+Igloo,2027-04-12,E256,Downrange Carpex,0
+Anchor,2027-04-12,E258,Convergence,0
+Gumbo,2027-04-12,E258,Convergence,0
+Igloo,2027-04-12,E258,Convergence,0
+Kazoo,2027-04-12,E258,Convergence,1
+Dipstick,2027-04-13,E261,Jack It Up,0
+Hammock,2027-04-13,E261,Jack It Up,0
+Jukebox,2027-04-13,E261,Jack It Up,1
+Biscuit,2027-04-14,E263,Slippery When Wet,0
+Dipstick,2027-04-14,E263,Slippery When Wet,1
+Gumbo,2027-04-14,E263,Slippery When Wet,0
+Flapjack,2027-04-14,E264,Convergence,0
+Gumbo,2027-04-14,E264,Convergence,0
+Jukebox,2027-04-14,E264,Convergence,1
+Biscuit,2027-04-15,E267,Jack It Up,0
+Cobbler,2027-04-15,E267,Jack It Up,0
+Dipstick,2027-04-15,E267,Jack It Up,1
+Igloo,2027-04-15,E267,Jack It Up,0
+Muffin,2027-04-15,E267,Jack It Up,0
+Anchor,2027-04-16,E268,Shepherd's Watch,0
+Dipstick,2027-04-16,E268,Shepherd's Watch,1
+Igloo,2027-04-16,E268,Shepherd's Watch,0
+Pickle,2027-04-16,E268,Shepherd's Watch,0
+Biscuit,2027-04-16,E269,Point Break,0
+Flapjack,2027-04-16,E269,Point Break,1
+Igloo,2027-04-16,E269,Point Break,0
+Anchor,2027-04-16,E270,Convergence,0
+Cobbler,2027-04-16,E270,Convergence,0
+Espresso,2027-04-16,E270,Convergence,0
+Lasso,2027-04-16,E270,Convergence,1
+Muffin,2027-04-16,E270,Convergence,0
+Nacho,2027-04-16,E270,Convergence,0
+Dipstick,2027-04-17,E271,Downrange Peak City,0
+Flapjack,2027-04-17,E271,Downrange Peak City,0
+Igloo,2027-04-17,E271,Downrange Peak City,0
+Lasso,2027-04-17,E271,Downrange Peak City,1
+Anchor,2027-04-17,E273,Five O'Clock Somewhere,0
+Cobbler,2027-04-17,E273,Five O'Clock Somewhere,0
+Espresso,2027-04-17,E273,Five O'Clock Somewhere,1
+Flapjack,2027-04-17,E273,Five O'Clock Somewhere,0
+Cobbler,2027-04-19,E274,Kryptonite,1
+Espresso,2027-04-19,E274,Kryptonite,0
+Gumbo,2027-04-19,E274,Kryptonite,0
+Cobbler,2027-04-19,E275,Swwingers,0
+Espresso,2027-04-19,E275,Swwingers,1
+Igloo,2027-04-19,E275,Swwingers,0
+Lasso,2027-04-19,E275,Swwingers,0
+Anchor,2027-04-19,E276,Five O'Clock Somewhere,0
+Biscuit,2027-04-19,E276,Five O'Clock Somewhere,1
+Flapjack,2027-04-19,E276,Five O'Clock Somewhere,0
+Biscuit,2027-04-20,E277,Five O'Clock Somewhere,0
+Dipstick,2027-04-20,E277,Five O'Clock Somewhere,0
+Flapjack,2027-04-20,E277,Five O'Clock Somewhere,1
+Gumbo,2027-04-20,E277,Five O'Clock Somewhere,0
+Biscuit,2027-04-20,E278,Downrange Green Level,0
+Dipstick,2027-04-20,E278,Downrange Green Level,0
+Espresso,2027-04-20,E278,Downrange Green Level,0
+Flapjack,2027-04-20,E278,Downrange Green Level,0
+Igloo,2027-04-20,E278,Downrange Green Level,1
+Kazoo,2027-04-20,E278,Downrange Green Level,0
+Anchor,2027-04-20,E279,Back In Black,0
+Cobbler,2027-04-20,E279,Back In Black,0
+Flapjack,2027-04-20,E279,Back In Black,1
+Jukebox,2027-04-20,E279,Back In Black,0
+Muffin,2027-04-20,E279,Back In Black,0
+Biscuit,2027-04-21,E280,Mojo Dojo Casa House,1
+Hammock,2027-04-21,E280,Mojo Dojo Casa House,0
+Kazoo,2027-04-21,E280,Mojo Dojo Casa House,0
+Anchor,2027-04-21,E282,Convergence,0
+Biscuit,2027-04-21,E282,Convergence,0
+Dipstick,2027-04-21,E282,Convergence,0
+Espresso,2027-04-21,E282,Convergence,0
+Flapjack,2027-04-21,E282,Convergence,0
+Lasso,2027-04-21,E282,Convergence,0
+Muffin,2027-04-21,E282,Convergence,1
+Anchor,2027-04-22,E284,Stonecutters,0
+Biscuit,2027-04-22,E284,Stonecutters,1
+Cobbler,2027-04-22,E284,Stonecutters,0
+Dipstick,2027-04-22,E284,Stonecutters,0
+Anchor,2027-04-22,E285,88MPH,0
+Cobbler,2027-04-22,E285,88MPH,0
+Espresso,2027-04-22,E285,88MPH,0
+Igloo,2027-04-22,E285,88MPH,1
+Nacho,2027-04-22,E285,88MPH,0
+Cobbler,2027-04-23,E286,Downrange Carpex,1
+Flapjack,2027-04-23,E286,Downrange Carpex,0
+Hammock,2027-04-23,E286,Downrange Carpex,0
+Anchor,2027-04-23,E287,Hulkamania,0
+Biscuit,2027-04-23,E287,Hulkamania,0
+Cobbler,2027-04-23,E287,Hulkamania,0
+Espresso,2027-04-23,E287,Hulkamania,1
+Biscuit,2027-04-23,E288,Slippery When Wet,0
+Cobbler,2027-04-23,E288,Slippery When Wet,0
+Hammock,2027-04-23,E288,Slippery When Wet,1
+Jukebox,2027-04-23,E288,Slippery When Wet,0
+Nacho,2027-04-23,E288,Slippery When Wet,0
+Anchor,2027-04-24,E289,Shepherd's Watch,0
+Cobbler,2027-04-24,E289,Shepherd's Watch,0
+Flapjack,2027-04-24,E289,Shepherd's Watch,1
+Gumbo,2027-04-24,E289,Shepherd's Watch,0
+Hammock,2027-04-24,E289,Shepherd's Watch,0
+Oyster,2027-04-24,E289,Shepherd's Watch,0
+Anchor,2027-04-24,E290,Downrange Green Level,1
+Dipstick,2027-04-24,E290,Downrange Green Level,0
+Espresso,2027-04-24,E290,Downrange Green Level,0
+Gumbo,2027-04-24,E290,Downrange Green Level,0
+Biscuit,2027-04-24,E291,Slippery When Wet,1
+Kazoo,2027-04-24,E291,Slippery When Wet,0
+Lasso,2027-04-24,E291,Slippery When Wet,0
+Dipstick,2027-04-26,E292,88MPH,1
+Jukebox,2027-04-26,E292,88MPH,0
+Lasso,2027-04-26,E292,88MPH,0
+Biscuit,2027-04-26,E293,Loch N Load,1
+Dipstick,2027-04-26,E293,Loch N Load,0
+Gumbo,2027-04-26,E293,Loch N Load,0
+Kazoo,2027-04-26,E293,Loch N Load,0
+Biscuit,2027-04-26,E294,Back In Black,0
+Hammock,2027-04-26,E294,Back In Black,1
+Kazoo,2027-04-26,E294,Back In Black,0
+Anchor,2027-04-27,E297,Point Break,0
+Biscuit,2027-04-27,E297,Point Break,0
+Cobbler,2027-04-27,E297,Point Break,0
+Flapjack,2027-04-27,E297,Point Break,0
+Gumbo,2027-04-27,E297,Point Break,0
+Igloo,2027-04-27,E297,Point Break,1
+Lasso,2027-04-27,E297,Point Break,0
+Anchor,2027-04-29,E301,Stonecutters,0
+Cobbler,2027-04-29,E301,Stonecutters,0
+Dipstick,2027-04-29,E301,Stonecutters,0
+Flapjack,2027-04-29,E301,Stonecutters,0
+Igloo,2027-04-29,E301,Stonecutters,1
+Anchor,2027-04-29,E303,Loch N Load,0
+Biscuit,2027-04-29,E303,Loch N Load,0
+Cobbler,2027-04-29,E303,Loch N Load,0
+Dipstick,2027-04-29,E303,Loch N Load,0
+Flapjack,2027-04-29,E303,Loch N Load,0
+Lasso,2027-04-29,E303,Loch N Load,1
+Anchor,2027-04-30,E304,Downrange Green Level,0
+Cobbler,2027-04-30,E304,Downrange Green Level,0
+Hammock,2027-04-30,E304,Downrange Green Level,0
+Jukebox,2027-04-30,E304,Downrange Green Level,1
+Anchor,2027-04-30,E305,Shepherd's Watch,0
+Biscuit,2027-04-30,E305,Shepherd's Watch,1
+Espresso,2027-04-30,E305,Shepherd's Watch,0
+Anchor,2027-04-30,E306,Kryptonite,0
+Kazoo,2027-04-30,E306,Kryptonite,1
+Muffin,2027-04-30,E306,Kryptonite,0
+Nacho,2027-04-30,E306,Kryptonite,0
+Biscuit,2027-05-01,E307,Kryptonite,0
+Dipstick,2027-05-01,E307,Kryptonite,0
+Flapjack,2027-05-01,E307,Kryptonite,0
+Hammock,2027-05-01,E307,Kryptonite,0
+Lasso,2027-05-01,E307,Kryptonite,1
+Biscuit,2027-05-01,E308,Downrange Green Level,0
+Cobbler,2027-05-01,E308,Downrange Green Level,1
+Flapjack,2027-05-01,E308,Downrange Green Level,0
+Biscuit,2027-05-01,E309,Five O'Clock Somewhere,0
+Cobbler,2027-05-01,E309,Five O'Clock Somewhere,1
+Dipstick,2027-05-01,E309,Five O'Clock Somewhere,0
+Espresso,2027-05-01,E309,Five O'Clock Somewhere,0
+Flapjack,2027-05-01,E309,Five O'Clock Somewhere,0
+Gumbo,2027-05-01,E309,Five O'Clock Somewhere,0
+Lasso,2027-05-01,E309,Five O'Clock Somewhere,0
+Biscuit,2027-05-03,E310,Jack It Up,0
+Cobbler,2027-05-03,E310,Jack It Up,1
+Flapjack,2027-05-03,E310,Jack It Up,0
+Hammock,2027-05-03,E310,Jack It Up,0
+Lasso,2027-05-03,E310,Jack It Up,0
+Pickle,2027-05-03,E310,Jack It Up,0
+Biscuit,2027-05-03,E311,Downrange Carpex,0
+Flapjack,2027-05-03,E311,Downrange Carpex,0
+Gumbo,2027-05-03,E311,Downrange Carpex,0
+Lasso,2027-05-03,E311,Downrange Carpex,1
+Anchor,2027-05-03,E312,The Escalator,0
+Dipstick,2027-05-03,E312,The Escalator,0
+Flapjack,2027-05-03,E312,The Escalator,0
+Gumbo,2027-05-03,E312,The Escalator,1
+Hammock,2027-05-03,E312,The Escalator,0
+Jukebox,2027-05-03,E312,The Escalator,0
+Lasso,2027-05-03,E312,The Escalator,0
+Nacho,2027-05-03,E312,The Escalator,0
+Anchor,2027-05-05,E316,Point Break,0
+Espresso,2027-05-05,E316,Point Break,0
+Gumbo,2027-05-05,E316,Point Break,1
+Jukebox,2027-05-05,E316,Point Break,0
+Nacho,2027-05-05,E316,Point Break,0
+Hammock,2027-05-05,E317,Flirtin' With Disaster,0
+Jukebox,2027-05-05,E317,Flirtin' With Disaster,0
+Muffin,2027-05-05,E317,Flirtin' With Disaster,1
+Quokka,2027-05-05,E317,Flirtin' With Disaster,0
+Anchor,2027-05-05,E318,Downrange Peak City,1
+Biscuit,2027-05-05,E318,Downrange Peak City,0
+Jukebox,2027-05-05,E318,Downrange Peak City,0
+Biscuit,2027-05-06,E319,88MPH,0
+Espresso,2027-05-06,E319,88MPH,0
+Gumbo,2027-05-06,E319,88MPH,0
+Igloo,2027-05-06,E319,88MPH,0
+Oyster,2027-05-06,E319,88MPH,1
+Anchor,2027-05-06,E320,Jack It Up,0
+Biscuit,2027-05-06,E320,Jack It Up,1
+Dipstick,2027-05-06,E320,Jack It Up,0
+Kazoo,2027-05-06,E320,Jack It Up,0
+Muffin,2027-05-06,E320,Jack It Up,0
+Anchor,2027-05-06,E321,Back In Black,0
+Igloo,2027-05-06,E321,Back In Black,1
+Kazoo,2027-05-06,E321,Back In Black,0
+Muffin,2027-05-06,E321,Back In Black,0
+Biscuit,2027-05-07,E323,Accelerator,1
+Espresso,2027-05-07,E323,Accelerator,0
+Hammock,2027-05-07,E323,Accelerator,0
+Lasso,2027-05-07,E323,Accelerator,0
+Cobbler,2027-05-07,E324,Hulkamania,0
+Hammock,2027-05-07,E324,Hulkamania,0
+Lasso,2027-05-07,E324,Hulkamania,1
+Nacho,2027-05-07,E324,Hulkamania,0
+Biscuit,2027-05-08,E325,Point Break,1
+Cobbler,2027-05-08,E325,Point Break,0
+Dipstick,2027-05-08,E325,Point Break,0
+Biscuit,2027-05-08,E326,Just Ruck It,0
+Lasso,2027-05-08,E326,Just Ruck It,0
+Pickle,2027-05-08,E326,Just Ruck It,1
+Biscuit,2027-05-08,E327,Accelerator,0
+Dipstick,2027-05-08,E327,Accelerator,1
+Muffin,2027-05-08,E327,Accelerator,0
+Biscuit,2027-05-10,E328,Kryptonite,0
+Cobbler,2027-05-10,E328,Kryptonite,0
+Espresso,2027-05-10,E328,Kryptonite,1
+Cobbler,2027-05-10,E329,Jack It Up,0
+Dipstick,2027-05-10,E329,Jack It Up,0
+Espresso,2027-05-10,E329,Jack It Up,1
+Igloo,2027-05-10,E329,Jack It Up,0
+Muffin,2027-05-10,E329,Jack It Up,0
+Oyster,2027-05-10,E329,Jack It Up,0
+Anchor,2027-05-10,E330,Thunderstruck,1
+Kazoo,2027-05-10,E330,Thunderstruck,0
+Lasso,2027-05-10,E330,Thunderstruck,0
+Anchor,2027-05-11,E333,Back In Black,0
+Biscuit,2027-05-11,E333,Back In Black,0
+Cobbler,2027-05-11,E333,Back In Black,0
+Muffin,2027-05-11,E333,Back In Black,1
+Biscuit,2027-05-12,E334,Stonecutters,0
+Espresso,2027-05-12,E334,Stonecutters,0
+Hammock,2027-05-12,E334,Stonecutters,0
+Lasso,2027-05-12,E334,Stonecutters,1
+Pickle,2027-05-12,E334,Stonecutters,0
+Biscuit,2027-05-12,E335,Thunderstruck,0
+Cobbler,2027-05-12,E335,Thunderstruck,1
+Espresso,2027-05-12,E335,Thunderstruck,0
+Gumbo,2027-05-12,E335,Thunderstruck,0
+Anchor,2027-05-12,E336,Jack It Up,0
+Cobbler,2027-05-12,E336,Jack It Up,1
+Dipstick,2027-05-12,E336,Jack It Up,0
+Flapjack,2027-05-12,E336,Jack It Up,0
+Hammock,2027-05-12,E336,Jack It Up,0
+Dipstick,2027-05-13,E338,Point Break,1
+Jukebox,2027-05-13,E338,Point Break,0
+Kazoo,2027-05-13,E338,Point Break,0
+Anchor,2027-05-13,E339,Swwingers,1
+Espresso,2027-05-13,E339,Swwingers,0
+Kazoo,2027-05-13,E339,Swwingers,0
+Cobbler,2027-05-14,E340,Just Ruck It,0
+Espresso,2027-05-14,E340,Just Ruck It,0
+Jukebox,2027-05-14,E340,Just Ruck It,1
+Cobbler,2027-05-15,E343,Convergence,0
+Gumbo,2027-05-15,E343,Convergence,0
+Hammock,2027-05-15,E343,Convergence,1
+Dipstick,2027-05-15,E345,Back In Black,0
+Gumbo,2027-05-15,E345,Back In Black,1
+Kazoo,2027-05-15,E345,Back In Black,0
+Muffin,2027-05-15,E345,Back In Black,0
+Anchor,2027-05-17,E346,The Escalator,1
+Biscuit,2027-05-17,E346,The Escalator,0
+Espresso,2027-05-17,E346,The Escalator,0
+Dipstick,2027-05-17,E348,Jack It Up,0
+Hammock,2027-05-17,E348,Jack It Up,1
+Oyster,2027-05-17,E348,Jack It Up,0
+Anchor,2027-05-18,E349,The Escalator,0
+Cobbler,2027-05-18,E349,The Escalator,1
+Dipstick,2027-05-18,E349,The Escalator,0
+Flapjack,2027-05-18,E349,The Escalator,0
+Gumbo,2027-05-18,E349,The Escalator,0
+Igloo,2027-05-18,E349,The Escalator,0
+Oyster,2027-05-18,E349,The Escalator,0
+Gumbo,2027-05-18,E350,88MPH,0
+Kazoo,2027-05-18,E350,88MPH,1
+Lasso,2027-05-18,E350,88MPH,0
+Oyster,2027-05-18,E350,88MPH,0
+Espresso,2027-05-18,E351,Downrange Peak City,0
+Flapjack,2027-05-18,E351,Downrange Peak City,0
+Gumbo,2027-05-18,E351,Downrange Peak City,1
+Cobbler,2027-05-19,E354,Stonecutters,1
+Dipstick,2027-05-19,E354,Stonecutters,0
+Gumbo,2027-05-19,E354,Stonecutters,0
+Hammock,2027-05-19,E354,Stonecutters,0
+Jukebox,2027-05-19,E354,Stonecutters,0
+Biscuit,2027-05-20,E355,Convergence,0
+Dipstick,2027-05-20,E355,Convergence,0
+Flapjack,2027-05-20,E355,Convergence,0
+Gumbo,2027-05-20,E355,Convergence,1
+Anchor,2027-05-20,E357,Flirtin' With Disaster,0
+Gumbo,2027-05-20,E357,Flirtin' With Disaster,1
+Oyster,2027-05-20,E357,Flirtin' With Disaster,0
+Anchor,2027-05-21,E359,Loch N Load,0
+Cobbler,2027-05-21,E359,Loch N Load,1
+Nacho,2027-05-21,E359,Loch N Load,0
+Biscuit,2027-05-21,E360,88MPH,1
+Cobbler,2027-05-21,E360,88MPH,0
+Dipstick,2027-05-21,E360,88MPH,0
+Flapjack,2027-05-21,E360,88MPH,0
+Hammock,2027-05-21,E360,88MPH,0
+Jukebox,2027-05-21,E360,88MPH,0
+Anchor,2027-05-22,E362,Downrange Peak City,1
+Flapjack,2027-05-22,E362,Downrange Peak City,0
+Igloo,2027-05-22,E362,Downrange Peak City,0
+Kazoo,2027-05-22,E362,Downrange Peak City,0
+Lasso,2027-05-22,E362,Downrange Peak City,0
+Cobbler,2027-05-24,E364,Loch N Load,1
+Hammock,2027-05-24,E364,Loch N Load,0
+Lasso,2027-05-24,E364,Loch N Load,0
+Biscuit,2027-05-24,E366,The Escalator,1
+Flapjack,2027-05-24,E366,The Escalator,0
+Igloo,2027-05-24,E366,The Escalator,0
+Espresso,2027-05-25,E367,Just Dough It,0
+Gumbo,2027-05-25,E367,Just Dough It,0
+Hammock,2027-05-25,E367,Just Dough It,1
+Igloo,2027-05-25,E367,Just Dough It,0
+Anchor,2027-05-25,E368,Downrange Carpex,0
+Cobbler,2027-05-25,E368,Downrange Carpex,0
+Espresso,2027-05-25,E368,Downrange Carpex,0
+Flapjack,2027-05-25,E368,Downrange Carpex,0
+Hammock,2027-05-25,E368,Downrange Carpex,1
+Nacho,2027-05-25,E368,Downrange Carpex,0
+Anchor,2027-05-25,E369,Back In Black,0
+Biscuit,2027-05-25,E369,Back In Black,0
+Flapjack,2027-05-25,E369,Back In Black,1
+Jukebox,2027-05-25,E369,Back In Black,0
+Biscuit,2027-05-26,E370,Downrange Green Level,0
+Lasso,2027-05-26,E370,Downrange Green Level,1
+Muffin,2027-05-26,E370,Downrange Green Level,0
+Anchor,2027-05-26,E371,Hulkamania,0
+Biscuit,2027-05-26,E371,Hulkamania,0
+Espresso,2027-05-26,E371,Hulkamania,0
+Flapjack,2027-05-26,E371,Hulkamania,1
+Oyster,2027-05-26,E371,Hulkamania,0
+Anchor,2027-05-27,E373,Back In Black,1
+Flapjack,2027-05-27,E373,Back In Black,0
+Hammock,2027-05-27,E373,Back In Black,0
+Igloo,2027-05-27,E374,88MPH,0
+Kazoo,2027-05-27,E374,88MPH,0
+Lasso,2027-05-27,E374,88MPH,1
+Nacho,2027-05-27,E374,88MPH,0
+Anchor,2027-05-27,E375,Stonecutters,0
+Biscuit,2027-05-27,E375,Stonecutters,0
+Dipstick,2027-05-27,E375,Stonecutters,0
+Espresso,2027-05-27,E375,Stonecutters,1
+Kazoo,2027-05-27,E375,Stonecutters,0
+Lasso,2027-05-27,E375,Stonecutters,0
+Pickle,2027-05-27,E375,Stonecutters,0
+Biscuit,2027-05-28,E377,Convergence,0
+Cobbler,2027-05-28,E377,Convergence,0
+Gumbo,2027-05-28,E377,Convergence,0
+Kazoo,2027-05-28,E377,Convergence,1
+Pickle,2027-05-28,E377,Convergence,0
+Biscuit,2027-05-29,E379,Thunderstruck,0
+Espresso,2027-05-29,E379,Thunderstruck,1
+Muffin,2027-05-29,E379,Thunderstruck,0
+Biscuit,2027-05-29,E380,Accelerator,0
+Cobbler,2027-05-29,E380,Accelerator,0
+Jukebox,2027-05-29,E380,Accelerator,0
+Kazoo,2027-05-29,E380,Accelerator,0
+Nacho,2027-05-29,E380,Accelerator,1
+Anchor,2027-05-29,E381,Downrange Carpex,0
+Flapjack,2027-05-29,E381,Downrange Carpex,1
+Gumbo,2027-05-29,E381,Downrange Carpex,0
+Anchor,2027-05-31,E382,Just Ruck It,0
+Biscuit,2027-05-31,E382,Just Ruck It,1
+Espresso,2027-05-31,E382,Just Ruck It,0
+Gumbo,2027-05-31,E382,Just Ruck It,0
+Anchor,2027-06-01,E385,Just Dough It,1
+Cobbler,2027-06-01,E385,Just Dough It,0
+Kazoo,2027-06-01,E385,Just Dough It,0
+Biscuit,2027-06-01,E387,Downrange Peak City,1
+Espresso,2027-06-01,E387,Downrange Peak City,0
+Hammock,2027-06-01,E387,Downrange Peak City,0
+Espresso,2027-06-02,E389,Back In Black,1
+Gumbo,2027-06-02,E389,Back In Black,0
+Igloo,2027-06-02,E389,Back In Black,0
+Kazoo,2027-06-02,E389,Back In Black,0
+Lasso,2027-06-02,E389,Back In Black,0
+Biscuit,2027-06-02,E390,Five O'Clock Somewhere,0
+Dipstick,2027-06-02,E390,Five O'Clock Somewhere,0
+Espresso,2027-06-02,E390,Five O'Clock Somewhere,1
+Igloo,2027-06-02,E390,Five O'Clock Somewhere,0
+Biscuit,2027-06-03,E391,Convergence,0
+Gumbo,2027-06-03,E391,Convergence,1
+Hammock,2027-06-03,E391,Convergence,0
+Anchor,2027-06-03,E393,Just Dough It,1
+Dipstick,2027-06-03,E393,Just Dough It,0
+Nacho,2027-06-03,E393,Just Dough It,0
+Anchor,2027-06-04,E394,Convergence,0
+Dipstick,2027-06-04,E394,Convergence,0
+Espresso,2027-06-04,E394,Convergence,1
+Jukebox,2027-06-04,E394,Convergence,0
+Biscuit,2027-06-05,E397,Shepherd's Watch,0
+Lasso,2027-06-05,E397,Shepherd's Watch,0
+Oyster,2027-06-05,E397,Shepherd's Watch,1
+Flapjack,2027-06-05,E398,Mojo Dojo Casa House,0
+Gumbo,2027-06-05,E398,Mojo Dojo Casa House,1
+Nacho,2027-06-05,E398,Mojo Dojo Casa House,0
+Biscuit,2027-06-05,E399,The Escalator,0
+Cobbler,2027-06-05,E399,The Escalator,1
+Muffin,2027-06-05,E399,The Escalator,0
+Biscuit,2027-06-07,E400,88MPH,0
+Hammock,2027-06-07,E400,88MPH,0
+Muffin,2027-06-07,E400,88MPH,1
+Anchor,2027-06-07,E402,Five O'Clock Somewhere,1
+Biscuit,2027-06-07,E402,Five O'Clock Somewhere,0
+Espresso,2027-06-07,E402,Five O'Clock Somewhere,0
+Hammock,2027-06-07,E402,Five O'Clock Somewhere,0
+Muffin,2027-06-07,E402,Five O'Clock Somewhere,0
+Biscuit,2027-06-08,E403,Mojo Dojo Casa House,0
+Dipstick,2027-06-08,E403,Mojo Dojo Casa House,0
+Oyster,2027-06-08,E403,Mojo Dojo Casa House,1
+Biscuit,2027-06-08,E405,Swwingers,0
+Cobbler,2027-06-08,E405,Swwingers,0
+Espresso,2027-06-08,E405,Swwingers,1
+Hammock,2027-06-08,E405,Swwingers,0
+Igloo,2027-06-08,E405,Swwingers,0
+Anchor,2027-06-09,E408,Just Ruck It,0
+Flapjack,2027-06-09,E408,Just Ruck It,1
+Hammock,2027-06-09,E408,Just Ruck It,0
+Kazoo,2027-06-09,E408,Just Ruck It,0
+Anchor,2027-06-10,E409,Flirtin' With Disaster,0
+Biscuit,2027-06-10,E409,Flirtin' With Disaster,0
+Igloo,2027-06-10,E409,Flirtin' With Disaster,0
+Pickle,2027-06-10,E409,Flirtin' With Disaster,1
+Cobbler,2027-06-10,E410,Thunderstruck,0
+Muffin,2027-06-10,E410,Thunderstruck,0
+Nacho,2027-06-10,E410,Thunderstruck,1
+Biscuit,2027-06-12,E415,Just Ruck It,0
+Flapjack,2027-06-12,E415,Just Ruck It,0
+Oyster,2027-06-12,E415,Just Ruck It,1
+Anchor,2027-06-12,E416,Swwingers,1
+Biscuit,2027-06-12,E416,Swwingers,0
+Cobbler,2027-06-12,E416,Swwingers,0
+Biscuit,2027-06-12,E417,Stonecutters,0
+Dipstick,2027-06-12,E417,Stonecutters,0
+Flapjack,2027-06-12,E417,Stonecutters,0
+Gumbo,2027-06-12,E417,Stonecutters,0
+Pickle,2027-06-12,E417,Stonecutters,1
+Anchor,2027-06-14,E418,Just Dough It,1
+Cobbler,2027-06-14,E418,Just Dough It,0
+Espresso,2027-06-14,E418,Just Dough It,0
+Flapjack,2027-06-14,E418,Just Dough It,0
+Gumbo,2027-06-14,E418,Just Dough It,0
+Anchor,2027-06-14,E419,Downrange Green Level,0
+Espresso,2027-06-14,E419,Downrange Green Level,1
+Lasso,2027-06-14,E419,Downrange Green Level,0

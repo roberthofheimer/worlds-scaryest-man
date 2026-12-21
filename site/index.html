@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World's SCaryest Man - Results</title>
+<meta name="description" content="Leaderboard and personal scorecards for the World's SCaryest Man challenge.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">
+    <div><h1 id="title">World's SCaryest Man</h1><div class="sub" id="updated">Loading...</div></div>
+    <a class="btn" id="logBtn" href="log.html">Log an achievement</a>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-lb" aria-selected="true" aria-controls="p-lb">Leaderboard</button>
+    <button role="tab" id="t-card" aria-selected="false" aria-controls="p-card">My card</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="err" class="alert bad" hidden></div>
+  <section class="panel on" id="p-lb" role="tabpanel" aria-labelledby="t-lb">
+    <p class="note" id="lbNote"></p>
+    <ol class="lb" id="lb"></ol>
+  </section>
+  <section class="panel" id="p-card" role="tabpanel" aria-labelledby="t-card">
+    <div class="hero">
+      <select id="who" aria-label="Choose a PAX"></select>
+      <div id="heroBody"></div>
+    </div>
+    <div id="cardBody"></div>
+  </section>
+  <footer class="page" id="foot"></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(async function () {
+  const { h, fmt, fmtDate, updated, store, loadResults } = SC;
+  const $ = (id) => document.getElementById(id);
+  let D;
+  try { D = await loadResults(); } catch (e) { const el = $("err"); el.hidden = false; el.textContent = e.message; $("updated").textContent = ""; return; }
+
+  document.title = D.title + " - Results";
+  $("title").textContent = D.title;
+  $("updated").textContent = "Updated " + updated(D.generated_at) + " - season " + fmtDate(D.season.start) + " to " + fmtDate(D.season.end);
+  const P = D.pax;                       // sorted by points desc, only pax with points
+  const byName = Object.fromEntries(P.map((p) => [p.name, p]));
+  const leader = P.length ? P[0].points : 0;
+
+  // ---------------------------------------------------------------- tabs
+  function show(tab) {
+    for (const t of ["lb", "card"]) {
+      $("t-" + t).setAttribute("aria-selected", String(t === tab));
+      $("p-" + t).classList.toggle("on", t === tab);
+    }
+    if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
+  }
+  $("t-lb").onclick = () => show("lb");
+  $("t-card").onclick = () => show("card");
+
+  // ---------------------------------------------------------------- leaderboard
+  $("lbNote").textContent = P.length + " PAX on the board. Tap a name for their card." +
+    (D.bonuses_live ? "" : " Completion bonuses switch on " + fmtDate(D.bonuses_start) + ".");
+  const lb = $("lb");
+  P.forEach((p) => {
+    lb.append(h("li", { onclick: () => openCard(p.name) },
+      h("div", { class: "rk", text: p.rank }),
+      h("div", {},
+        h("div", { class: "nm" }, p.name, p.rank > 1 ? h("span", { class: "gap", text: "-" + fmt(leader - p.points) }) : null),
+        h("div", { class: "bar" }, h("i", { style: "width:" + (leader ? (100 * p.points / leader).toFixed(1) : 0) + "%" }))),
+      h("div", {}, h("div", { class: "pts", text: fmt(p.points) }),
+        p.bonus_points ? h("span", { class: "split", text: fmt(p.base_points) + " + " + fmt(p.bonus_points) + " bonus" }) : null)));
+  });
+
+  // ---------------------------------------------------------------- my card
+  const who = $("who");
+  who.append(h("option", { value: "" }, "Choose your name..."));
+  P.forEach((p) => who.append(h("option", { value: p.name }, p.name)));
+  who.onchange = () => render(who.value);
+
+  function openCard(name) { who.value = name; render(name); show("card"); window.scrollTo(0, 0); }
+
+  function standing(p) {
+    const above = [...P].reverse().find((q) => q.points > p.points);          // closest pax with more points
+    const tied = P.filter((q) => q.points === p.points && q.name !== p.name);
+    const parts = [];
+    if (tied.length) parts.push(h("div", {}, "Tied with ", h("b", { text: tied.map((t) => t.name).join(", ") }), "."));
+    if (above) parts.push(h("div", {}, h("b", { text: fmt(above.points - p.points) + " pts" }), " behind ", h("b", { text: above.name }), " (#" + above.rank + ")."));
+    else {
+      const next = P.find((q) => q.points < p.points);
+      parts.push(h("div", {}, "You're in front", next ? [" by ", h("b", { text: fmt(p.points - next.points) + " pts" }), " over ", h("b", { text: next.name }), "."] : "."));
+    }
+    return parts;
+  }
+
+  function render(name) {
+    const hero = $("heroBody"), body = $("cardBody");
+    hero.replaceChildren(); body.replaceChildren();
+    if (!name) { hero.append(h("p", { class: "note", style: "color:inherit;opacity:.7", text: "Pick your name to see your points, who's next above you, and what's left to earn." })); return; }
+    store("sc_pax", name);
+    const p = byName[name];
+    hero.append(
+      h("div", { class: "big" }, fmt(p.points), h("small", { text: "POINTS" })),
+      h("div", { class: "rank", text: "RANK #" + p.rank + " OF " + P.length }),
+      h("div", { class: "gapline" }, standing(p)));
+    const total = D.catalog.length, done = p.completed.length;
+
+    // needs-a-pick banner
+    const needs = p.crowded.filter((c) => c.candidates.some((x) => !x.counted && !x.counted_elsewhere));
+    if (needs.length) body.append(h("div", { class: "alert" },
+      h("b", { text: needs.length + (needs.length === 1 ? " workout has" : " workouts have") + " more than " + D.cap + " qualifying achievements." }),
+      " Only " + D.cap + " can count per workout. We've counted the highest-scoring ones. ",
+      h("a", { href: "log.html?pax=" + encodeURIComponent(name) + "#picks" }, "Choose which " + D.cap + " count")));
+
+    body.append(h("div", { class: "card" },
+      h("div", { class: "row", style: "border:0;padding:0" }, h("span", { text: "Achievements completed" }), h("span", { class: "r", text: done + " / " + total })),
+      h("div", { class: "progress" }, h("i", { style: "width:" + (100 * done / total).toFixed(1) + "%" })),
+      h("div", { class: "note", text: fmt(p.base_points) + " from achievements" + (p.bonus_points ? " + " + fmt(p.bonus_points) + " from bonuses" : "") })));
+
+    // bonuses
+    if (p.bonuses.length) {
+      const c = h("div", { class: "card" });
+      p.bonuses.forEach((b) => c.append(h("div", { class: "bonus" },
+        h("span", {}, b.label), h("span", { class: "num", text: b.done + " / " + b.total }),
+        h("span", { class: "note", text: fmt(b.points) + " pts (" + fmt(b.first_points) + " if first)" }),
+        h("span", { class: "num " + (b.earned ? "ok" : "note"), text: b.earned ? "+" + fmt(b.earned) : (D.bonuses_live ? "" : "not live yet") }))));
+      body.append(h("h2", { text: "Bonuses" }), c);
+    }
+
+    // incomplete (filterable)
+    const inc = p.incomplete;
+    const counts = { open: 0, capped: 0, other: 0 };
+    inc.forEach((i) => counts[i.status === "open" ? "open" : i.status === "capped" ? "capped" : "other"]++);
+    const list = h("div", { class: "card" });
+    let filter = "open";
+    const bar = h("div", { class: "filters" });
+    const opts = [["open", "Open (" + counts.open + ")"], ["auto", "Automatic"], ["manual", "Log these"], ["all", "All (" + inc.length + ")"]];
+    if (counts.capped) opts.splice(1, 0, ["capped", "Capped (" + counts.capped + ")"]);
+    function drawInc() {
+      list.replaceChildren();
+      const items = inc.filter((i) => filter === "all" || (filter === "open" && i.status === "open") || (filter === "capped" && i.status === "capped") ||
+        (filter === "auto" && i.status === "open" && i.source === "auto") || (filter === "manual" && i.status === "open" && i.source === "manual"))
+        .sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+      if (!items.length) list.append(h("p", { class: "note", text: "Nothing here." }));
+      items.forEach((i) => list.append(h("div", { class: "row" },
+        h("div", { class: "l" }, i.name,
+          h("span", { class: "meta" }, h("span", { class: "chip", text: i.tier }), h("span", { class: "chip", text: i.category }),
+            h("span", { class: "chip " + (i.source === "auto" ? "auto" : ""), text: i.source === "auto" ? "automatic" : "log it" }),
+            i.status === "capped" ? h("span", { class: "chip warn", text: "over the " + D.cap + "-per-workout limit" }) : null,
+            i.status === "upcoming" ? h("span", { class: "chip", text: "starts " + fmtDate(i.start) }) : null,
+            i.status === "ended" ? h("span", { class: "chip bad", text: "ended " + fmtDate(i.end) }) : null,
+            i.status === "vetoed" ? h("span", { class: "chip bad", text: "vetoed" }) : null,
+            i.status === "open" && i.end !== D.season.end ? h("span", { class: "chip", text: "through " + fmtDate(i.end) }) : null)),
+        h("div", { class: "r", text: fmt(i.points) }))));
+      [...bar.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+    }
+    opts.forEach(([f, label]) => bar.append(h("button", { "data-f": f, onclick: () => { filter = f; drawInc(); } }, label)));
+    body.append(h("h2", { text: "Still to earn" }), bar, list);
+    drawInc();
+
+    // completed
+    const comp = h("div", { class: "card" });
+    p.completed.slice().sort((a, b) => b.date.localeCompare(a.date)).forEach((c) => comp.append(h("div", { class: "row" },
+      h("div", { class: "l" }, c.name, h("span", { class: "meta" }, h("span", { class: "chip", text: c.tier }), h("span", { class: "chip", text: c.category }),
+        h("span", { class: "chip " + (c.source === "auto" ? "auto" : ""), text: c.source === "manual" ? "logged" : c.source }), fmtDate(c.date))),
+      h("div", { class: "r ok", text: "+" + fmt(c.points) }))));
+    body.append(h("h2", { text: "Completed (" + done + ")" }), comp);
+
+    // claims log
+    if (p.claims.length) {
+      const cl = h("div", { class: "card" });
+      p.claims.slice().reverse().forEach((c) => {
+        const good = c.status === "counted";
+        cl.append(h("div", { class: "row" },
+          h("div", { class: "l" }, c.name, h("span", { class: "meta", text: fmtDate(c.date) })),
+          h("div", { class: "r" }, h("span", { class: "chip " + (good ? "auto" : c.status === "vetoed" ? "bad" : "warn"), text: c.status }))));
+      });
+      body.append(h("h2", { text: "Your logged achievements" }), cl);
+    }
+    body.append(h("p", {}, h("a", { class: "btn", href: "log.html?pax=" + encodeURIComponent(name) }, "Log an achievement")));
+  }
+
+  // ---------------------------------------------------------------- start
+  $("logBtn").href = "log.html";
+  $("foot").textContent = "Scores refresh automatically. New logs appear after the next refresh.";
+  const saved = store("sc_pax");
+  if (saved && byName[saved]) { who.value = saved; }
+  render(who.value);
+  const start = location.hash.slice(1) === "card" || (saved && byName[saved] && location.hash.slice(1) === "card") ? "card" : "lb";
+  show(start);
+  window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (t === "lb" || t === "card") show(t); });
+})();
+</script>
+</body>
+</html>

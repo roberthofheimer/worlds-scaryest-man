@@ -1,0 +1,114 @@
+id,name,tier,category,points,source,start_date,end_date,active,rule_type,rule_params,notes
+A001,Kryptonite,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A002,Jack It Up,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A003,88MPH,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A004,Flirtin' With Disaster,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A005,Just Dough It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A006,Just Ruck It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A007,Mojo Dojo Casa House,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A008,Point Break,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A009,Hulkamania,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A010,Back In Black,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A011,Thunderstruck,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A012,Stonecutters,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A013,Five O'Clock Somewhere,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A014,Slippery When Wet,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A015,Shepherd's Watch,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A016,Swwingers,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Swwingers; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A017,Loch N Load,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch N Load; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A018,Accelerator,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Accelerator; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A019,Downrange Carpex,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Carpex; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A020,Downrange Peak City,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Peak City; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A021,Downrange Green Level,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Green Level; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A022,Downrange Other,SCary,Attend,5,Manual,2027-01-01,2027-12-31,TRUE,,,Any other Downrange AO; could become Auto with ao_contains=downrange once AO names are known
+A023,2ndF Event,SCary,Attend,5,Manual,2027-01-01,2027-12-31,TRUE,,,2ndF events are not in the attendance data
+A024,The Escalator,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Escalator; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A025,Convergence,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Convergence; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A026,"Participate in the 2027 Highland Games (Q, attend, or SAG)",SCary,Attend,25,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set; Year updated for 2027
+A027,Kryptonite,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A028,Jack It Up,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A029,88MPH,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A030,Flirtin' With Disaster,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A031,Just Dough It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A032,Just Ruck It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A033,Mojo Dojo Casa House,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A034,Point Break,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A035,Hulkamania,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A036,Back In Black,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A037,Thunderstruck,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A038,Stonecutters,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A039,Five O'Clock Somewhere,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A040,Slippery When Wet,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A041,Shepherd's Watch,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A042,Swwingers,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Swwingers; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A043,Loch N Load,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch N Load; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A044,Accelerator,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Accelerator; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A045,Downrange Carpex,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Carpex; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A046,Downrange Peak City,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Peak City; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A047,Downrange Green Level,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Green Level; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A048,Downrange Other,SCary,Q,10,Manual,2027-01-01,2027-12-31,TRUE,,,Any other Downrange AO; could become Auto with ao_contains=downrange once AO names are known
+A049,2ndF Event,SCary,Q,10,Manual,2027-01-01,2027-12-31,TRUE,,,2ndF events are not in the attendance data
+A050,The Escalator,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Escalator; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
+A051,TCP Sawgrass 3 times,SCary,Attend,30,Auto,2027-01-01,2027-12-31,TRUE,event,ao_contains=Sawgrass; role=attend; n=3,Check AO name (run --check)
+A052,Attend a VQ at a South Cary AO,SCary,Attend,10,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
+A053,Attend a workout at a South Cary AO where an FNG is named,SCary,Attend,15,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
+A054,Q a workout at a South Cary AO where an FNG is named,SCary,Q,25,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
+A055,Bring your first FNG of 2027,SCary,Grow,40,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
+A056,Complete a 6 pack,SCary,Beast Mode,35,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: week_pack with n=6 once the definition of a 6-pack is confirmed
+A057,Q a workout that uses the Wheel of Pain,SCaryer,1stF Creativity,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A058,Q a themed workout that creates theme-appropriate strava art,SCaryer,1stF Creativity,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A059,Q a workout with a theme-appropriate music playlist + post the playlist in the backblast,SCaryer,1stF Creativity,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A060,Wear a costume while Qing a workout,SCaryer,1stF Creativity,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A061,Organize a clown car with someone to a workout outside of South Cary,SCaryer,1stF Creativity,30,Manual,2027-01-01,2027-12-31,TRUE,,,
+A062,"Lead a 1stF ""challenge"" (for example 100 burpees per day for 10 days)",SCaryer,1stF Creativity,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A063,"Q a workout where you lead the pax on a ""fly by"" past the pax (or flag) of another AO (Note: excludes JDI/JRI and SWW/Swwingers)",SCaryer,1stF Surprise,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A064,Run a Sunday Slowzy,SCaryer,Beast Mode,10,Manual,2027-01-01,2027-12-31,TRUE,,,
+A065,Post at MOAB,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; ao=MOAB; role=any (check AO name)
+A066,Run the 5 mile EC at SWW then post at Swwingers,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A067,Run or Ruck the Ocho,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A068,Post at a workout when it is raining at both the start and end of the main event,SCaryer,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
+A069,Post at a workout when there is snow on the pavement,SCaryer,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
+A070,Do a six pack + EC each workout (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A071,Complete a 6 pack of Qs (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,50,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: week_pack; n=6; role=q once the definition is confirmed
+A072,Complete a 1-12 every month of the year (enter December date with 1-12 is completed),SCaryer,Beast Mode,150,Auto,2027-01-01,2027-12-31,TRUE,month_112,posts=12; q=1,A month counts when it reaches 12 posts and 1 Q
+A073,Bring your second FNG of 2027,SCaryer,Grow,60,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
+A074,One of your 2027 FNG's has their VQ,SCaryer,Grow,100,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
+A075,Attend the SCary Picnic,SCaryer,SCaryness,10,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
+A076,Attend the SCary Christmas Party,SCaryer,SCaryness,10,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
+A077,Post at Stonecutters or BiB but have coffee at Thunderstruck,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A078,Attend a “Waffle House” workout at MDCH with 4 or fewer attendees,SCaryer,SCaryness,15,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend; max_pax=4,Check the MDCH AO name (run --check)
+A079,Attend the Tour de Lightmere,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
+A080,Smoke the peace pipe with the Voyageurs (see the #voyageurs channel on Peak City Slack for dates/locations),SCaryer,SCaryness,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A081,Be one of the last 2 guys to leave coffeeteria at either NYBD3 Panera on Thursday or Chanticleer on Saturday,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A082,Q a workout that features Monkey Humpers or Hello Dolly’s in the driveway of another PAX,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A083,Run the 1-mile EC at SW and post at SWW or SWWingers,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A084,Q a workout at Flirtin' With Disaster that features an Inverted Sunrise on the bridge,SCaryer,SCaryness,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A085,Bring food to share at a coffeeteria,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
+A086,Be a substitute site Q for a day,SCaryer,Serve,25,Manual,2027-01-01,2027-12-31,TRUE,,,
+A087,"Do something fun with a family member (spouse, child, parent, etc.) and post a picture on slack",SCaryer,SCaryness,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A088,"Get a book recommendation from another pax, read the book, and post about it on Slack",SCaryer,SCaryness,25,Manual,2027-01-01,2027-12-31,TRUE,,,
+A089,Attend one of The Professor's Persion Culture events and post about it on Slack,SCaryer,SCaryness,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A090,"Help a pax in need (example: a pax posts on slack ""is anyone available this afternoon to help me ______?"" )",SCaryer,Serve,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A091,"Vote in this year's election + post a picture of your ""I voted"" sticker",SCaryer,Serve,40,Manual,2027-01-01,2027-12-31,TRUE,,,REVIEW: 2027 has no major general election; confirm or replace
+A092,"Buy, sell, or trade something on the #buy-sell-trade channel (with a 🍌 for scale)",SCaryer,Slacker,10,Manual,2027-01-01,2027-12-31,TRUE,,,
+A093,Start a slack thread with more than 50 comments (you can't account for more than 50% of the posts),SCaryer,Slacker,10,Manual,2027-01-01,2027-12-31,TRUE,,,
+A094,Donate or volunteer at a blood drive and post about it on Slack,SCaryer,Serve,30,Manual,2027-01-01,2027-12-31,TRUE,,,
+A095,Merlot at a workout or Q a workout where someone merlots,SCaryest,1stF Surprise,75,Manual,2027-01-01,2027-12-31,TRUE,,,
+A096,Post when it's colder than 25 degrees outside at the start of the main event,SCaryest,Beast Mode,25,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
+A097,Post at a South Cary AO where the total pax in attendance is greater than the temperature (in Fahrenheit) at the start of the main event,SCaryest,Beast Mode,50,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
+A098,Complete the IronPax Challenge,SCaryest,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,
+A099,"Complete a ""Triple-8"" (Run the Ocho as an EC before posting at 88MPH)",SCaryest,Beast Mode,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A100,"Run Das Boot, the Maynard, and the Ocho within a 7-day period (each run must end at a COT)",SCaryest,Beast Mode,40,Manual,2027-01-01,2027-12-31,TRUE,,,
+A101,"Run, Ruck or SAG the BRR or the AmBRR",SCaryest,Beast Mode,50,Manual,2027-01-01,2027-12-31,TRUE,,,
+A102,"Participate (Q, attend, or SAG) in a CSAUP other than the Highland Games",SCaryest,Beast Mode,25,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
+A103,Complete an 8-pack (all 1stF events),SCaryest,Beast Mode,50,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto once the definition of an 8-pack is confirmed
+A104,4 Qs in one day (excludes 2ndF events),SCaryest,Beast Mode,50,Auto,2027-01-01,2027-12-31,TRUE,n_in_day,n=4; role=q,
+A105,One of your 2027 FNG's has completes a 1-12 month,SCaryest,Grow,100,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
+A106,One of your 2027 FNG's brings their own FNG,SCaryest,Grow,100,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
+A107,6 pack of starskys,SCaryest,SCaryness,20,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto once the Starsky workouts are identified (ao=...)
+A108,Post outside of Wake County with another SCary Pax,SCaryest,SCaryness,25,Manual,2027-01-01,2027-12-31,TRUE,,,
+A109,Post on a day when the total people posting across all South Cary 1stF AOs is greater than 50 (convergence's don't count).,SCaryest,SCaryness,40,Auto,2027-01-01,2027-12-31,TRUE,event,role=any; min_day_pax=50; not_ao=Convergence,Check the Convergence AO name (run --check)
+A110,Sign the flag for the Crazy Eights Ocho Challenge,SCaryest,Beast Mode,75,Manual,2027-01-01,2027-12-31,TRUE,,,
+A111,Take a CPR class,SCaryest,Serve,50,Manual,2027-01-01,2027-12-31,TRUE,,,
+A112,Organize a fundraiser for the charity of your choice,SCaryest,Serve,100,Manual,2027-01-01,2027-12-31,TRUE,,,
+A113,Attend an HOA or Town Council Meeting and post about it on Slack,SCaryest,Serve,75,Manual,2027-01-01,2027-12-31,TRUE,,,

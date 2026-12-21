@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World's SCaryest Man - Log an achievement</title>
+<meta name="description" content="Log a manual achievement or choose which achievements count for a crowded workout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand">
+    <div><h1 id="title">Log an achievement</h1><div class="sub" id="sub">&nbsp;</div></div>
+    <a class="btn ghost" style="color:var(--hero-ink);border-color:#444" href="index.html">&larr; Results</a>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-log" aria-selected="true" aria-controls="p-log">Log</button>
+    <button role="tab" id="t-picks" aria-selected="false" aria-controls="p-picks">Pick my 2</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div id="err" class="alert bad" hidden></div>
+  <div id="demo" class="alert" hidden><b>Not connected yet.</b> The Apps Script address in <code>config.js</code> is empty, so submitting is switched off. See README step 4.</div>
+
+  <label for="pax" style="margin-top:18px">Who are you?</label>
+  <select id="pax"></select>
+
+  <!-- ============================================================ LOG -->
+  <section class="panel on" id="p-log" role="tabpanel" aria-labelledby="t-log">
+    <form id="logForm" autocomplete="off">
+      <label for="ach">Achievement</label>
+      <select id="ach" required></select>
+      <div class="note" id="achInfo" style="margin-top:6px"></div>
+
+      <label for="date">Date it happened</label>
+      <input type="date" id="date" required>
+
+      <label for="ao">Which workout was it at? <span class="note">(if it happened at one)</span></label>
+      <select id="ao"></select>
+      <div class="note" style="margin-top:6px">Only 2 achievements can count from any one workout. Naming the workout lets us apply that limit correctly.</div>
+
+      <label for="evidence">Proof <span class="note">(Slack link, or a few words)</span></label>
+      <input id="evidence" maxlength="300" placeholder="https://peakcity.slack.com/...">
+
+      <label for="note">Anything else? <span class="note">(optional)</span></label>
+      <textarea id="note" maxlength="500"></textarea>
+      <div class="hp" aria-hidden="true"><label>Leave blank <input id="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <p><button class="btn" id="logGo" type="submit">Log it</button></p>
+      <div id="logMsg"></div>
+    </form>
+    <p class="note">No approval step. The commissioner can veto a claim that doesn't hold up, so keep your proof handy. If it feels like you're bending the rules, you probably are.</p>
+  </section>
+
+  <!-- ============================================================ PICKS -->
+  <section class="panel" id="p-picks" role="tabpanel" aria-labelledby="t-picks">
+    <p class="note" id="picksIntro"></p>
+    <div id="picks"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(async function () {
+  const { h, fmt, fmtDate, store, loadResults, cfg } = SC;
+  const $ = (id) => document.getElementById(id);
+  let D;
+  try { D = await loadResults(); } catch (e) { const el = $("err"); el.hidden = false; el.textContent = e.message; return; }
+  document.title = D.title + " - Log an achievement";
+  $("sub").textContent = D.title;
+  if (!cfg.APPS_SCRIPT_URL) $("demo").hidden = false;
+  const byName = Object.fromEntries(D.pax.map((p) => [p.name, p]));
+  const aoCase = Object.fromEntries(D.aos.map((a) => [a.toLowerCase(), a]));
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const today = [iso(new Date()), D.today].sort().pop();      // later of your clock and the last refresh
+
+  // ---------------------------------------------------------------- tabs / who
+  function show(tab) {
+    for (const t of ["log", "picks"]) { $("t-" + t).setAttribute("aria-selected", String(t === tab)); $("p-" + t).classList.toggle("on", t === tab); }
+  }
+  $("t-log").onclick = () => show("log");
+  $("t-picks").onclick = () => show("picks");
+  const pax = $("pax");
+  pax.append(h("option", { value: "" }, "Choose your name..."));
+  D.form_pax.forEach((n) => pax.append(h("option", { value: n }, n)));
+  const q = new URLSearchParams(location.search).get("pax") || store("sc_pax");
+  if (q && D.form_pax.includes(q)) pax.value = q;
+  pax.onchange = () => { store("sc_pax", pax.value); drawAch(); drawPicks(); };
+
+  // ---------------------------------------------------------------- submit helper
+  async function post(payload) {
+    if (!cfg.APPS_SCRIPT_URL) throw new Error("This form isn't connected yet.");
+    payload.token = cfg.LOG_TOKEN || "";
+    payload.client_id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+    const init = { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) };
+    try {
+      const r = await fetch(cfg.APPS_SCRIPT_URL, init);
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "The server rejected that.");
+      return { confirmed: true };
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;                     // a real rejection from the server
+      await fetch(cfg.APPS_SCRIPT_URL, { ...init, mode: "no-cors" });   // browser blocked reading the reply; the post still goes through
+      return { confirmed: false };
+    }
+  }
+  function msg(el, kind, ...kids) { el.replaceChildren(h("div", { class: "alert " + kind }, ...kids)); el.scrollIntoView({ block: "nearest" }); }
+
+  // ---------------------------------------------------------------- LOG
+  const manual = D.catalog.filter((c) => c.source === "manual" && c.start <= today && today <= c.end);
+  function drawAch() {
+    const me = byName[pax.value], have = new Set(me ? me.completed.map((c) => c.id) : []);
+    const prev = $("ach").value;
+    $("ach").replaceChildren(h("option", { value: "" }, "Choose an achievement..."));
+    for (const tier of [...new Set(manual.map((c) => c.tier))]) {
+      const g = h("optgroup", { label: tier });
+      manual.filter((c) => c.tier === tier).sort((a, b) => a.category.localeCompare(b.category) || b.points - a.points)
+        .forEach((c) => g.append(h("option", { value: c.id }, (have.has(c.id) ? "(done) " : "") + c.name + " - " + c.points + " pts")));
+      $("ach").append(g);
+    }
+    if (prev) $("ach").value = prev;
+    achChanged();
+  }
+  function achChanged() {
+    const c = D.catalog.find((x) => x.id === $("ach").value);
+    const d = $("date");
+    if (!c) { $("achInfo").textContent = ""; d.removeAttribute("min"); d.removeAttribute("max"); return; }
+    d.min = c.start; d.max = c.end < today ? c.end : today;
+    if (!d.value) d.value = d.max;
+    const me = byName[pax.value];
+    const done = me && me.completed.some((x) => x.id === c.id);
+    $("achInfo").replaceChildren(h("span", {}, h("b", { text: c.points + " pts" }),
+      " - " + c.tier + " / " + c.category + (c.end !== D.season.end ? " - available through " + fmtDate(c.end) : ""),
+      done ? h("div", { class: "no", text: "You already have this one. Logging it again won't add points." }) : null));
+  }
+  $("ach").onchange = achChanged;
+  $("ao").append(h("option", { value: "" }, "Not at a workout / not sure"));
+  D.aos.forEach((a) => $("ao").append(h("option", { value: a }, a)));
+  $("date").max = today;
+
+  $("logForm").onsubmit = async (e) => {
+    e.preventDefault();
+    if ($("website").value) return;                                // honeypot
+    if (!pax.value) return msg($("logMsg"), "bad", "Choose your name first.");
+    const c = D.catalog.find((x) => x.id === $("ach").value);
+    const btn = $("logGo"); btn.disabled = true; btn.textContent = "Sending...";
+    try {
+      const r = await post({ type: "claim", pax: pax.value, achievement_id: c.id, achievement_name: c.name, date: $("date").value,
+        ao: $("ao").value, evidence: $("evidence").value.trim(), note: $("note").value.trim() });
+      msg($("logMsg"), "good", h("b", { text: "Logged: " + c.name + ". " }),
+        r.confirmed ? "" : "(Sent. We couldn't read a confirmation, so check your card after the next refresh.) ",
+        "It shows on the leaderboard after the next refresh. If that workout qualifies for more than " + D.cap + " achievements, you can ",
+        h("a", { href: "#picks", onclick: () => { show("picks"); drawPicks(); } }, "choose which " + D.cap + " count"), ".");
+      $("evidence").value = ""; $("note").value = ""; $("ach").value = ""; achChanged();
+    } catch (err) { msg($("logMsg"), "bad", err.message); }
+    btn.disabled = !cfg.APPS_SCRIPT_URL; btn.textContent = "Log it";
+  };
+  if (!cfg.APPS_SCRIPT_URL) $("logGo").disabled = true;
+
+  // ---------------------------------------------------------------- PICKS
+  function drawPicks() {
+    const box = $("picks"); box.replaceChildren();
+    const me = byName[pax.value];
+    $("picksIntro").textContent = "When one workout qualifies for more than " + D.cap + " achievements, only " + D.cap +
+      " can count. We count the highest-scoring ones unless you choose different ones here. Each achievement only counts once all year.";
+    if (!pax.value) return box.append(h("p", { class: "note", text: "Choose your name above." }));
+    if (!me) return box.append(h("p", { class: "note", text: "You don't have any points yet." }));
+    if (!me.crowded.length) return box.append(h("div", { class: "alert good", text: "Nothing to choose. None of your workouts qualify for more than " + D.cap + " achievements." }));
+    me.crowded.forEach((w) => {
+      const sel = new Set(w.candidates.filter((c) => c.counted).map((c) => c.id));
+      const pts = (ids) => w.candidates.filter((c) => ids.has(c.id)).reduce((s, c) => s + c.points, 0);
+      const now = pts(sel), tally = h("div", { class: "tally" }), res = h("div");
+      const goBtn = h("button", { class: "btn", type: "button", disabled: !cfg.APPS_SCRIPT_URL }, "Save my pick");
+      const boxes = [];
+      function update() {
+        const full = sel.size >= D.cap;
+        boxes.forEach(([cb, row, id]) => { cb.checked = sel.has(id); const dis = full && !sel.has(id); cb.disabled = dis; row.classList.toggle("dis", dis); });
+        const mine = pts(sel), diff = mine - now;
+        tally.replaceChildren(h("span", { text: "Counting now: " + fmt(now) + " pts" }),
+          h("span", { class: diff > 0 ? "ok" : diff < 0 ? "no" : "", text: "Your pick: " + fmt(mine) + " pts (" + (diff >= 0 ? "+" : "") + fmt(diff) + ")" }));
+      }
+      const card = h("div", { class: "pickbox" }, h("h3", { text: fmtDate(w.date, true) + (w.ao ? " - " + (aoCase[w.ao] || w.ao) : "") }),
+        h("div", { class: "note", text: "Choose up to " + D.cap + " of these " + w.candidates.length + "." }));
+      w.candidates.forEach((c) => {
+        const cb = h("input", { type: "checkbox", id: "c-" + w.key + c.id });
+        const row = h("label", { class: "opt", style: "margin:0" }, cb,
+          h("span", { class: "t" }, c.name,
+            h("span", { class: "meta note", style: "display:block;font-size:12px" },
+              c.counted_elsewhere ? "Currently counting from a different workout. Picking it here moves it." : c.elsewhere && !c.counted ? "Could also count from another workout." : "")),
+          h("span", { class: "p", text: fmt(c.points) }));
+        cb.onchange = () => { cb.checked ? sel.add(c.id) : sel.delete(c.id); update(); };
+        boxes.push([cb, row, c.id]);
+        card.append(row);
+      });
+      goBtn.onclick = async () => {
+        const ids = w.candidates.filter((c) => sel.has(c.id));
+        goBtn.disabled = true; goBtn.textContent = "Sending...";
+        try {
+          const r = await post({ type: "pick", pax: pax.value, date: w.date, ao: aoCase[w.ao] || w.ao,
+            pick1: ids[0] ? ids[0].id : "", pick2: ids[1] ? ids[1].id : "",
+            pick1_name: ids[0] ? ids[0].name : "", pick2_name: ids[1] ? ids[1].name : "" });
+          msg(res, "good", "Saved. Your scorecard updates after the next refresh." + (r.confirmed ? "" : " (We couldn't read a confirmation.)"));
+        } catch (err) { msg(res, "bad", err.message); }
+        goBtn.disabled = false; goBtn.textContent = "Save my pick";
+      };
+      card.append(tally, h("p", {}, goBtn), res);
+      box.append(card);
+      update();
+    });
+  }
+
+  // ---------------------------------------------------------------- start
+  drawAch(); drawPicks();
+  if (location.hash === "#picks") show("picks");
+})();
+</script>
+</body>
+</html>

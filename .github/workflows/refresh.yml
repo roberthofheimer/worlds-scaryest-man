@@ -1,0 +1,56 @@
+name: Refresh results
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"          # every 2 hours; edit to taste
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Setup check only (prints which rules match nobody; does not publish)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      SHEET_ID: ${{ vars.SHEET_ID }}
+      ATTENDANCE_URL: ${{ vars.ATTENDANCE_URL }}      # optional, defaults to the stats site parquet
+      COL_PAX: ${{ vars.COL_PAX }}                    # optional column-name overrides
+      COL_DATE: ${{ vars.COL_DATE }}
+      COL_EVENT: ${{ vars.COL_EVENT }}
+      COL_Q: ${{ vars.COL_Q }}
+      COL_AO: ${{ vars.COL_AO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - name: Setup check
+        if: ${{ inputs.check }}
+        run: python -m engine.score --check
+      - name: Score
+        if: ${{ !inputs.check }}
+        run: python -m engine.score
+      - uses: actions/configure-pages@v5
+        if: ${{ !inputs.check }}
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !inputs.check }}
+        with: { path: site }
+      - id: deploy
+        if: ${{ !inputs.check }}
+        uses: actions/deploy-pages@v4
