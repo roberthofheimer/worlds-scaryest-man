@@ -9,6 +9,10 @@ on:
         description: "Setup check only (prints which rules match nobody; does not publish)"
         type: boolean
         default: false
+      season_year:
+        description: "Replay a past year with the current Catalog, e.g. 2026 (leave blank for the live season)"
+        type: string
+        default: ""
   push:
     branches: [main]
 
@@ -29,6 +33,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     env:
       SHEET_ID: ${{ vars.SHEET_ID }}
+      SEASON_YEAR: ${{ inputs.season_year }}
       ATTENDANCE_URL: ${{ vars.ATTENDANCE_URL }}      # optional, defaults to the stats site parquet
       COL_PAX: ${{ vars.COL_PAX }}                    # optional column-name overrides
       COL_DATE: ${{ vars.COL_DATE }}

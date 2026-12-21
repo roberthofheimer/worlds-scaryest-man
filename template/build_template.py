@@ -27,6 +27,21 @@ def fix_year(s):
              .replace("this year's election", "this year's election"))
 
 
+# 2026 spreadsheet name -> AO name exactly as it appears in attendance.parquet (checked against the 2026-12-21 setup log)
+AO_ALIAS = {
+    "Accelerator": "The Accelerator",
+    "Loch N Load": "Loch-n-Load",
+    "Downrange Carpex": "Downrange - Carpex",
+    "Downrange Peak City": "Downrange - Peak City",
+    "Downrange Green Level": "Downrange - Green Level",
+    "Downrange Other": "Downrange - Other",
+    "Convergence": "#1stf-convergence",
+    "Swwingers": "SWWingers",
+}
+NOT_IN_DATA = {"The Escalator"}          # no AO with this name in the attendance data (yet)
+VERIFIED = "AO name verified against the attendance data"
+
+
 def classify(col, x):
     """Return (source, rule_type, rule_params, note) for one 2026 achievement column."""
     name, cat, idx = x["name"], x["cat"], x["col"]
@@ -34,21 +49,20 @@ def classify(col, x):
     if 2 <= idx <= 26 or 28 <= idx <= 51:                       # Attend / Q by AO
         if n in ("2ndF Event",):
             return "manual", "", "", "2ndF events are not in the attendance data"
-        if n == "Downrange Other":
-            return "manual", "", "", "Any other Downrange AO; could become Auto with ao_contains=downrange once AO names are known"
+        if n in NOT_IN_DATA:
+            return "manual", "", "", f"Manual for now: no AO named '{n}' in the attendance data. Switch to Auto (event; ao=<AO name>) once it appears"
         role = "attend" if idx <= 26 else "q"
-        return ("auto", "event", f"ao={n}; role={role}",
-                "Check the AO name matches the stats site (run: python -m engine.score --check)")
+        return ("auto", "event", f"ao={AO_ALIAS.get(n, n)}; role={role}", VERIFIED)
     if n.startswith("TCP Sawgrass"):
-        return "auto", "event", "ao_contains=Sawgrass; role=attend; n=3", "Check AO name (run --check)"
+        return "manual", "", "", "Manual for now: no AO containing 'Sawgrass' in the attendance data. If it is an AO or event in the data, use: event; ao=<name>; role=attend; n=3"
     if n.startswith("Complete a 1-12 every month"):
         return "auto", "month_112", "posts=12; q=1", "A month counts when it reaches 12 posts and 1 Q"
     if n.startswith("4 Qs in one day"):
         return "auto", "n_in_day", "n=4; role=q", ""
     if n.startswith("Post on a day when the total people posting"):
-        return "auto", "event", "role=any; min_day_pax=50; not_ao=Convergence", "Check the Convergence AO name (run --check)"
+        return "auto", "event", "role=any; min_day_pax=50; not_ao=#1stf-convergence", VERIFIED
     if "Waffle House" in n:
-        return "auto", "event", "ao=Mojo Dojo Casa House; role=attend; max_pax=4", "Check the MDCH AO name (run --check)"
+        return "auto", "event", "ao=Mojo Dojo Casa House; role=attend; max_pax=4", VERIFIED
     notes = ""
     if n == "Complete a 6 pack":
         notes = "Could be Auto: week_pack with n=6 once the definition of a 6-pack is confirmed"
@@ -59,7 +73,7 @@ def classify(col, x):
     elif "starskys" in n:
         notes = "Could be Auto once the Starsky workouts are identified (ao=...)"
     elif n.startswith("Post at MOAB"):
-        notes = "Could be Auto: event; ao=MOAB; role=any (check AO name)"
+        return "auto", "event", "ao=MOAB; role=any", VERIFIED
     elif "Picnic" in n or "Christmas Party" in n or "Highland Games" in n or "Tour de Lightmere" in n:
         notes = "Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set"
     elif "colder than 25" in n or "raining" in n or "snow on the pavement" in n or "temperature" in n:

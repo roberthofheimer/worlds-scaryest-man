@@ -25,6 +25,11 @@ RULE_TYPES = {
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
+def _mask(series, fn):
+    """Boolean mask that is safe on an empty frame."""
+    return pd.Series([bool(fn(x)) for x in series], index=series.index, dtype=bool)
+
+
 def _split(v):
     return [x.strip().lower() for x in str(v).replace(",", "|").split("|") if x.strip()]
 
@@ -44,7 +49,7 @@ def _ao_filter(df, p):
         df = df[df["ao_l"].isin(names)]
     if "ao_contains" in p:
         subs = _split(p["ao_contains"])
-        df = df[df["ao_l"].apply(lambda a: any(s in a for s in subs))]
+        df = df[_mask(df["ao_l"], lambda a: any(s in a for s in subs))]
     if "not_ao" in p:
         df = df[~df["ao_l"].isin(_split(p["not_ao"]))]
     return df
@@ -71,7 +76,7 @@ def _filter_events(att, p):
         df = df[df["date"].isin(want)]
     if "weekday" in p:
         wd = {WEEKDAYS.index(x[:3]) for x in _split(p["weekday"])}
-        df = df[df["date"].apply(lambda d: d.weekday() in wd)]
+        df = df[_mask(df["date"], lambda d: d.weekday() in wd)]
     return df
 
 
@@ -141,7 +146,7 @@ def rule_month_112(att, p, start, end):
     for pax, g in df.groupby("pax"):
         hit_dates, last_key = [], None
         for (y, m) in months:
-            gm = g[(g["date"].apply(lambda d: (d.year, d.month) == (y, m)))]
+            gm = g[_mask(g["date"], lambda d: (d.year, d.month) == (y, m))]
             posts = qs = 0
             hit = None
             for r in gm.itertuples():

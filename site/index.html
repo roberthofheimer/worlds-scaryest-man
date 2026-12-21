@@ -47,7 +47,7 @@
 
   document.title = D.title + " - Results";
   $("title").textContent = D.title;
-  $("updated").textContent = "Updated " + updated(D.generated_at) + " - season " + fmtDate(D.season.start) + " to " + fmtDate(D.season.end);
+  $("updated").textContent = (D.replay_year ? "REPLAY OF " + D.replay_year + " - " : "") + "Updated " + updated(D.generated_at) + " - season " + fmtDate(D.season.start) + " to " + fmtDate(D.season.end);
   const P = D.pax;                       // sorted by points desc, only pax with points
   const byName = Object.fromEntries(P.map((p) => [p.name, p]));
   const leader = P.length ? P[0].points : 0;

@@ -1,55 +1,55 @@
 id,name,tier,category,points,source,start_date,end_date,active,rule_type,rule_params,notes
-A001,Kryptonite,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A002,Jack It Up,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A003,88MPH,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A004,Flirtin' With Disaster,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A005,Just Dough It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A006,Just Ruck It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A007,Mojo Dojo Casa House,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A008,Point Break,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A009,Hulkamania,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A010,Back In Black,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A011,Thunderstruck,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A012,Stonecutters,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A013,Five O'Clock Somewhere,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A014,Slippery When Wet,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A015,Shepherd's Watch,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A016,Swwingers,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Swwingers; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A017,Loch N Load,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch N Load; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A018,Accelerator,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Accelerator; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A019,Downrange Carpex,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Carpex; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A020,Downrange Peak City,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Peak City; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A021,Downrange Green Level,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Green Level; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A022,Downrange Other,SCary,Attend,5,Manual,2027-01-01,2027-12-31,TRUE,,,Any other Downrange AO; could become Auto with ao_contains=downrange once AO names are known
+A001,Kryptonite,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=attend,AO name verified against the attendance data
+A002,Jack It Up,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=attend,AO name verified against the attendance data
+A003,88MPH,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=attend,AO name verified against the attendance data
+A004,Flirtin' With Disaster,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=attend,AO name verified against the attendance data
+A005,Just Dough It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=attend,AO name verified against the attendance data
+A006,Just Ruck It,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=attend,AO name verified against the attendance data
+A007,Mojo Dojo Casa House,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend,AO name verified against the attendance data
+A008,Point Break,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=attend,AO name verified against the attendance data
+A009,Hulkamania,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=attend,AO name verified against the attendance data
+A010,Back In Black,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=attend,AO name verified against the attendance data
+A011,Thunderstruck,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=attend,AO name verified against the attendance data
+A012,Stonecutters,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=attend,AO name verified against the attendance data
+A013,Five O'Clock Somewhere,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=attend,AO name verified against the attendance data
+A014,Slippery When Wet,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=attend,AO name verified against the attendance data
+A015,Shepherd's Watch,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=attend,AO name verified against the attendance data
+A016,Swwingers,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=SWWingers; role=attend,AO name verified against the attendance data
+A017,Loch N Load,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch-n-Load; role=attend,AO name verified against the attendance data
+A018,Accelerator,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Accelerator; role=attend,AO name verified against the attendance data
+A019,Downrange Carpex,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Carpex; role=attend,AO name verified against the attendance data
+A020,Downrange Peak City,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Peak City; role=attend,AO name verified against the attendance data
+A021,Downrange Green Level,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Green Level; role=attend,AO name verified against the attendance data
+A022,Downrange Other,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Other; role=attend,AO name verified against the attendance data
 A023,2ndF Event,SCary,Attend,5,Manual,2027-01-01,2027-12-31,TRUE,,,2ndF events are not in the attendance data
-A024,The Escalator,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Escalator; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
-A025,Convergence,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Convergence; role=attend,Check the AO name matches the stats site (run: python -m engine.score --check)
+A024,The Escalator,SCary,Attend,5,Manual,2027-01-01,2027-12-31,TRUE,,,Manual for now: no AO named 'The Escalator' in the attendance data. Switch to Auto (event; ao=<AO name>) once it appears
+A025,Convergence,SCary,Attend,5,Auto,2027-01-01,2027-12-31,TRUE,event,ao=#1stf-convergence; role=attend,AO name verified against the attendance data
 A026,"Participate in the 2027 Highland Games (Q, attend, or SAG)",SCary,Attend,25,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set; Year updated for 2027
-A027,Kryptonite,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A028,Jack It Up,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A029,88MPH,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A030,Flirtin' With Disaster,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A031,Just Dough It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A032,Just Ruck It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A033,Mojo Dojo Casa House,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A034,Point Break,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A035,Hulkamania,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A036,Back In Black,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A037,Thunderstruck,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A038,Stonecutters,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A039,Five O'Clock Somewhere,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A040,Slippery When Wet,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A041,Shepherd's Watch,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A042,Swwingers,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Swwingers; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A043,Loch N Load,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch N Load; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A044,Accelerator,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Accelerator; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A045,Downrange Carpex,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Carpex; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A046,Downrange Peak City,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Peak City; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A047,Downrange Green Level,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange Green Level; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A048,Downrange Other,SCary,Q,10,Manual,2027-01-01,2027-12-31,TRUE,,,Any other Downrange AO; could become Auto with ao_contains=downrange once AO names are known
+A027,Kryptonite,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Kryptonite; role=q,AO name verified against the attendance data
+A028,Jack It Up,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Jack It Up; role=q,AO name verified against the attendance data
+A029,88MPH,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=88MPH; role=q,AO name verified against the attendance data
+A030,Flirtin' With Disaster,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Flirtin' With Disaster; role=q,AO name verified against the attendance data
+A031,Just Dough It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Dough It; role=q,AO name verified against the attendance data
+A032,Just Ruck It,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Just Ruck It; role=q,AO name verified against the attendance data
+A033,Mojo Dojo Casa House,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=q,AO name verified against the attendance data
+A034,Point Break,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Point Break; role=q,AO name verified against the attendance data
+A035,Hulkamania,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Hulkamania; role=q,AO name verified against the attendance data
+A036,Back In Black,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Back In Black; role=q,AO name verified against the attendance data
+A037,Thunderstruck,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Thunderstruck; role=q,AO name verified against the attendance data
+A038,Stonecutters,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Stonecutters; role=q,AO name verified against the attendance data
+A039,Five O'Clock Somewhere,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Five O'Clock Somewhere; role=q,AO name verified against the attendance data
+A040,Slippery When Wet,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Slippery When Wet; role=q,AO name verified against the attendance data
+A041,Shepherd's Watch,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Shepherd's Watch; role=q,AO name verified against the attendance data
+A042,Swwingers,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=SWWingers; role=q,AO name verified against the attendance data
+A043,Loch N Load,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Loch-n-Load; role=q,AO name verified against the attendance data
+A044,Accelerator,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Accelerator; role=q,AO name verified against the attendance data
+A045,Downrange Carpex,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Carpex; role=q,AO name verified against the attendance data
+A046,Downrange Peak City,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Peak City; role=q,AO name verified against the attendance data
+A047,Downrange Green Level,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Green Level; role=q,AO name verified against the attendance data
+A048,Downrange Other,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Downrange - Other; role=q,AO name verified against the attendance data
 A049,2ndF Event,SCary,Q,10,Manual,2027-01-01,2027-12-31,TRUE,,,2ndF events are not in the attendance data
-A050,The Escalator,SCary,Q,10,Auto,2027-01-01,2027-12-31,TRUE,event,ao=The Escalator; role=q,Check the AO name matches the stats site (run: python -m engine.score --check)
-A051,TCP Sawgrass 3 times,SCary,Attend,30,Auto,2027-01-01,2027-12-31,TRUE,event,ao_contains=Sawgrass; role=attend; n=3,Check AO name (run --check)
+A050,The Escalator,SCary,Q,10,Manual,2027-01-01,2027-12-31,TRUE,,,Manual for now: no AO named 'The Escalator' in the attendance data. Switch to Auto (event; ao=<AO name>) once it appears
+A051,TCP Sawgrass 3 times,SCary,Attend,30,Manual,2027-01-01,2027-12-31,TRUE,,,"Manual for now: no AO containing 'Sawgrass' in the attendance data. If it is an AO or event in the data, use: event; ao=<name>; role=attend; n=3"
 A052,Attend a VQ at a South Cary AO,SCary,Attend,10,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
 A053,Attend a workout at a South Cary AO where an FNG is named,SCary,Attend,15,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
 A054,Q a workout at a South Cary AO where an FNG is named,SCary,Q,25,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
@@ -63,7 +63,7 @@ A061,Organize a clown car with someone to a workout outside of South Cary,SCarye
 A062,"Lead a 1stF ""challenge"" (for example 100 burpees per day for 10 days)",SCaryer,1stF Creativity,40,Manual,2027-01-01,2027-12-31,TRUE,,,
 A063,"Q a workout where you lead the pax on a ""fly by"" past the pax (or flag) of another AO (Note: excludes JDI/JRI and SWW/Swwingers)",SCaryer,1stF Surprise,15,Manual,2027-01-01,2027-12-31,TRUE,,,
 A064,Run a Sunday Slowzy,SCaryer,Beast Mode,10,Manual,2027-01-01,2027-12-31,TRUE,,,
-A065,Post at MOAB,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; ao=MOAB; role=any (check AO name)
+A065,Post at MOAB,SCaryer,Beast Mode,15,Auto,2027-01-01,2027-12-31,TRUE,event,ao=MOAB; role=any,AO name verified against the attendance data
 A066,Run the 5 mile EC at SWW then post at Swwingers,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,
 A067,Run or Ruck the Ocho,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,
 A068,Post at a workout when it is raining at both the start and end of the main event,SCaryer,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
@@ -76,7 +76,7 @@ A074,One of your 2027 FNG's has their VQ,SCaryer,Grow,100,Manual,2027-01-01,2027
 A075,Attend the SCary Picnic,SCaryer,SCaryness,10,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
 A076,Attend the SCary Christmas Party,SCaryer,SCaryness,10,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
 A077,Post at Stonecutters or BiB but have coffee at Thunderstruck,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
-A078,Attend a “Waffle House” workout at MDCH with 4 or fewer attendees,SCaryer,SCaryness,15,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend; max_pax=4,Check the MDCH AO name (run --check)
+A078,Attend a “Waffle House” workout at MDCH with 4 or fewer attendees,SCaryer,SCaryness,15,Auto,2027-01-01,2027-12-31,TRUE,event,ao=Mojo Dojo Casa House; role=attend; max_pax=4,AO name verified against the attendance data
 A079,Attend the Tour de Lightmere,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto: event; dates=YYYY-MM-DD (one or more dates) once 2027 dates are set
 A080,Smoke the peace pipe with the Voyageurs (see the #voyageurs channel on Peak City Slack for dates/locations),SCaryer,SCaryness,40,Manual,2027-01-01,2027-12-31,TRUE,,,
 A081,Be one of the last 2 guys to leave coffeeteria at either NYBD3 Panera on Thursday or Chanticleer on Saturday,SCaryer,SCaryness,15,Manual,2027-01-01,2027-12-31,TRUE,,,
@@ -107,7 +107,7 @@ A105,One of your 2027 FNG's has completes a 1-12 month,SCaryest,Grow,100,Manual,
 A106,One of your 2027 FNG's brings their own FNG,SCaryest,Grow,100,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
 A107,6 pack of starskys,SCaryest,SCaryness,20,Manual,2027-01-01,2027-12-31,TRUE,,,Could be Auto once the Starsky workouts are identified (ao=...)
 A108,Post outside of Wake County with another SCary Pax,SCaryest,SCaryness,25,Manual,2027-01-01,2027-12-31,TRUE,,,
-A109,Post on a day when the total people posting across all South Cary 1stF AOs is greater than 50 (convergence's don't count).,SCaryest,SCaryness,40,Auto,2027-01-01,2027-12-31,TRUE,event,role=any; min_day_pax=50; not_ao=Convergence,Check the Convergence AO name (run --check)
+A109,Post on a day when the total people posting across all South Cary 1stF AOs is greater than 50 (convergence's don't count).,SCaryest,SCaryness,40,Auto,2027-01-01,2027-12-31,TRUE,event,role=any; min_day_pax=50; not_ao=#1stf-convergence,AO name verified against the attendance data
 A110,Sign the flag for the Crazy Eights Ocho Challenge,SCaryest,Beast Mode,75,Manual,2027-01-01,2027-12-31,TRUE,,,
 A111,Take a CPR class,SCaryest,Serve,50,Manual,2027-01-01,2027-12-31,TRUE,,,
 A112,Organize a fundraiser for the charity of your choice,SCaryest,Serve,100,Manual,2027-01-01,2027-12-31,TRUE,,,

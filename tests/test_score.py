@@ -253,6 +253,31 @@ class RuleTypes(unittest.TestCase):
         self.assertTrue(any("bogus" in w for w in out["warnings"]))
 
 
+class EmptyWindows(unittest.TestCase):
+    """A rule whose window has no data yet (e.g. before the season starts) must score nobody, not crash."""
+    def test_every_rule_type_survives_an_empty_window(self):
+        rows = [("A", "2026-06-01", "x1", "AO", 0)]                         # data exists, but only before the season
+        c = cat(dict(id="E1", points=5, rule_type="event", rule_params="ao=AO"),
+                dict(id="E2", points=5, rule_type="event", rule_params="ao_contains=ao; n=3"),
+                dict(id="E3", points=5, rule_type="event", rule_params="weekday=Mon|Tue"),
+                dict(id="E4", points=5, rule_type="event", rule_params="role=any; min_day_pax=50; not_ao=Convergence"),
+                dict(id="E5", points=5, rule_type="event", rule_params="dates=2027-04-17"),
+                dict(id="E6", points=5, rule_type="month_112", rule_params="posts=12; q=1"),
+                dict(id="E7", points=5, rule_type="n_in_day", rule_params="n=4; role=q"),
+                dict(id="E8", points=5, rule_type="week_pack", rule_params="n=6"),
+                dict(id="E9", points=5, rule_type="distinct_ao", rule_params="n=3; days=7"))
+        res, out = run(att_frame(rows), tabs(c), today="2027-01-02")
+        self.assertEqual(out["pax"], [])
+        self.assertEqual(out["warnings"], [])
+
+    def test_season_replay_can_retarget_dates(self):
+        rows = [("A", "2026-06-01", "x1", "AO", 0)]
+        c = cat(dict(id="E1", points=5, rule_type="event", rule_params="ao=AO"))
+        att = att_frame(rows)
+        out, _ = S.compute(att, True, tabs(c), dt.date(2026, 12, 21), season_year=2026)
+        self.assertEqual([p["name"] for p in out["pax"]], ["A"])
+
+
 class Ranking(unittest.TestCase):
     def test_ties_share_rank_and_zero_scorers_are_hidden(self):
         rows = [("A", "2027-02-01", "e1", "AO", 0), ("B", "2027-02-01", "e1", "AO", 0), ("C", "2027-02-01", "e2", "ZZ", 0)]

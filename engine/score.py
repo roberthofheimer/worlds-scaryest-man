@@ -144,31 +144,41 @@ def load_attendance(path_or_url):
     out = out.drop_duplicates(["pax", "event_id"])
     out["ao_l"] = out["ao"].str.lower()
     out["n_pax"] = out.groupby("event_id")["pax"].transform("nunique")
-    out["key"] = out.apply(lambda r: f"{r['date']}|{r['ao_l']}" if r["ao_l"] else f"ev{r['event_id']}", axis=1)
+    out["key"] = [f"{d}|{a}" if a else f"ev{e}" for d, a, e in zip(out["date"], out["ao_l"], out["event_id"])]
     has_ao = cols["ao"].lower() in lower
     return out.reset_index(drop=True), has_ao, raw_columns
 
 
 # ----------------------------------------------------------------------------- catalog etc.
-def load_settings(df, today):
+def retarget(d, year):
+    """Move a date into another year (used to replay a past season with this year's Catalog)."""
+    if d is None or year is None:
+        return d
+    try:
+        return d.replace(year=year)
+    except ValueError:                      # Feb 29
+        return d.replace(year=year, day=28)
+
+
+def load_settings(df, today, year=None):
     s = {}
     if len(df):
         for r in df.itertuples():
             k = str(getattr(r, "key", "")).strip().lower()
             if k:
                 s[k] = str(getattr(r, "value", "")).strip()
-    season_start = parse_date(s.get("season_start")) or dt.date(today.year, 1, 1)
-    season_end = parse_date(s.get("season_end")) or dt.date(today.year, 12, 31)
+    season_start = retarget(parse_date(s.get("season_start")), year) or dt.date(year or today.year, 1, 1)
+    season_end = retarget(parse_date(s.get("season_end")), year) or dt.date(year or today.year, 12, 31)
     return {
         "title": s.get("title", "World's SCaryest Man"),
         "season_start": season_start,
         "season_end": season_end,
-        "lock_date": parse_date(s.get("catalog_lock_date")) or dt.date(season_end.year, 10, 1),
+        "lock_date": retarget(parse_date(s.get("catalog_lock_date")), year) or dt.date(season_end.year, 10, 1),
         "cap": to_int(s.get("per_workout_cap"), 2) or 2,
     }
 
 
-def load_catalog(df, S):
+def load_catalog(df, S, year=None):
     items = []
     for r in df.to_dict("records") if len(df) else []:
         cid = str(r.get("id", "")).strip()
@@ -181,8 +191,8 @@ def load_catalog(df, S):
             "category": str(r.get("category", "")).strip(),
             "points": to_int(r.get("points")),
             "source": "auto" if str(r.get("source", "")).strip().lower() == "auto" else "manual",
-            "start": parse_date(r.get("start_date")) or S["season_start"],
-            "end": parse_date(r.get("end_date")) or S["season_end"],
+            "start": retarget(parse_date(r.get("start_date")), year) or S["season_start"],
+            "end": retarget(parse_date(r.get("end_date")), year) or S["season_end"],
             "active": truthy(r.get("active"), True),
             "rule_type": str(r.get("rule_type", "")).strip().lower(),
             "params": parse_params(r.get("rule_params")),
@@ -243,9 +253,9 @@ def allocate(occs, points, pins, cap):
 
 
 # ----------------------------------------------------------------------------- main compute
-def compute(att, has_ao, tabs, today, verbose=False):
-    S = load_settings(tabs["Settings"], today)
-    catalog = [c for c in load_catalog(tabs["Catalog"], S) if c["active"]]
+def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
+    S = load_settings(tabs["Settings"], today, season_year)
+    catalog = [c for c in load_catalog(tabs["Catalog"], S, season_year) if c["active"]]
     cat = {c["id"]: c for c in catalog}
     canon = canon_factory(att)
     warnings = []
@@ -457,7 +467,8 @@ def compute(att, has_ao, tabs, today, verbose=False):
     out = {
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "today": today.isoformat(),
-        "title": S["title"],
+        "title": S["title"] + (f" (replay of {season_year})" if season_year else ""),
+        "replay_year": season_year,
         "season": {"start": S["season_start"].isoformat(), "end": S["season_end"].isoformat()},
         "cap": S["cap"],
         "bonuses_live": bonuses_live,
@@ -476,17 +487,18 @@ def compute(att, has_ao, tabs, today, verbose=False):
 
 
 # ----------------------------------------------------------------------------- check mode
-def run_check(att, has_ao, raw_cols, tabs, today):
-    S = load_settings(tabs["Settings"], today)
-    catalog = [c for c in load_catalog(tabs["Catalog"], S) if c["active"]]
+def run_check(att, has_ao, raw_cols, tabs, today, season_year=None):
+    S = load_settings(tabs["Settings"], today, season_year)
+    catalog = [c for c in load_catalog(tabs["Catalog"], S, season_year) if c["active"]]
     print("Attendance columns found:", raw_cols)
     print(f"Rows: {len(att):,}   PAX: {att['pax'].nunique()}   dates: {att['date'].min()} .. {att['date'].max()}")
     if not has_ao:
         print("!! No AO column found. Rules that use ao/aos will match nobody. Set COL_AO to its name.")
     aos = sorted(a for a in att["ao"].unique() if a)
     print(f"\nAO names in the data ({len(aos)}):\n  " + "\n  ".join(aos))
-    out, counts = compute(att, has_ao, tabs, today)
-    print("\nAutomatic achievements and how many pax currently qualify:")
+    out, counts = compute(att, has_ao, tabs, today, season_year=season_year)
+    print(f"\nSeason window: {S['season_start']} .. {S['season_end']}" + (f"  (REPLAY of {season_year})" if season_year else ""))
+    print("Automatic achievements and how many pax currently qualify:")
     zero = []
     for c in catalog:
         if c["source"] != "auto":
@@ -516,6 +528,7 @@ def main():
     ap.add_argument("--sheet-dir")
     ap.add_argument("--attendance")
     ap.add_argument("--today")
+    ap.add_argument("--season-year", type=int, help="Replay: score this past year using the Catalog's rules, e.g. 2026")
     ap.add_argument("--out", default="site/data/results.json")
     a = ap.parse_args()
     today = parse_date(a.today) or dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date()
@@ -535,10 +548,13 @@ def main():
             tabs[t] = pd.DataFrame()
     if not len(tabs["Catalog"]):
         sys.exit("The Catalog tab is empty.")
+    season_year = a.season_year or to_int(os.environ.get("SEASON_YEAR"), 0) or None
+    if season_year and not a.today and season_year < today.year:
+        today = dt.date(season_year, 12, 31)          # a finished season is scored as of its last day
     if a.check:
-        run_check(att, has_ao, raw_cols, tabs, today)
+        run_check(att, has_ao, raw_cols, tabs, today, season_year)
         return
-    out, _ = compute(att, has_ao, tabs, today)
+    out, _ = compute(att, has_ao, tabs, today, season_year=season_year)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w") as f:
         json.dump(out, f, indent=1)
