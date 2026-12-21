@@ -218,6 +218,23 @@ class RuleTypes(unittest.TestCase):
         self.assertEqual(list(res), ["W"])
         self.assertEqual(res["W"]["completed"][0]["date"], "2027-03-06")
 
+    def test_week_pack_counts_every_workout_and_lands_on_the_last_one(self):
+        # 5 days, but Tuesday has two workouts -> 6 workouts in the week
+        rows = [("T", "2027-03-01", "t1", "A", 0), ("T", "2027-03-02", "t2", "A", 0), ("T", "2027-03-02", "t3", "B", 0),
+                ("T", "2027-03-04", "t4", "A", 0), ("T", "2027-03-05", "t5", "A", 0), ("T", "2027-03-07", "t6", "A", 0),
+                ("S", "2027-03-01", "s1", "A", 0), ("S", "2027-03-02", "s2", "A", 0), ("S", "2027-03-03", "s3", "A", 0),
+                ("S", "2027-03-04", "s4", "A", 0), ("S", "2027-03-05", "s5", "A", 0)]          # only 5 workouts
+        c = cat(dict(id="R1", points=35, rule_type="week_pack", rule_params="n=6"))
+        res, _ = run(att_frame(rows), tabs(c))
+        self.assertEqual(list(res), ["T"])
+        self.assertEqual(res["T"]["completed"][0]["date"], "2027-03-07")     # last workout of the week, not the 6th
+
+    def test_week_pack_of_qs_only_counts_qs(self):
+        rows = [("Q", f"2027-03-0{d}", f"q{d}", "A", 1) for d in range(1, 6)] + [("Q", "2027-03-06", "q6", "A", 0)]
+        c = cat(dict(id="R1", points=50, rule_type="week_pack", rule_params="n=6; role=q"))
+        res, _ = run(att_frame(rows), tabs(c))
+        self.assertNotIn("Q", res)
+
     def test_distinct_ao_window(self):
         rows = [("D", "2027-05-03", "a", "AO1", 0), ("D", "2027-05-05", "b", "AO2", 0), ("D", "2027-05-07", "c", "AO3", 0),
                 ("E", "2027-05-03", "d", "AO1", 0), ("E", "2027-05-12", "e", "AO2", 0), ("E", "2027-05-21", "f", "AO3", 0)]

@@ -65,9 +65,9 @@ def classify(col, x):
         return "auto", "event", "ao=Mojo Dojo Casa House; role=attend; max_pax=4", VERIFIED
     notes = ""
     if n == "Complete a 6 pack":
-        notes = "Could be Auto: week_pack with n=6 once the definition of a 6-pack is confirmed"
+        return "auto", "week_pack", "n=6; role=any", "6 workouts (post or Q) in a Mon-Sun week; counts on the last workout of the week. Pax can use Pick my 2"
     elif "6 pack of Qs" in n:
-        notes = "Could be Auto: week_pack; n=6; role=q once the definition is confirmed"
+        return "auto", "week_pack", "n=6; role=q", "6 Qs in a Mon-Sun week; counts on the last Q of the week. Pax can use Pick my 2. Not yet enforced: separate week from the other 6-pack achievement"
     elif "8-pack" in n:
         notes = "Could be Auto once the definition of an 8-pack is confirmed"
     elif "starskys" in n:

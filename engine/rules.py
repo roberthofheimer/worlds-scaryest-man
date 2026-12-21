@@ -18,7 +18,7 @@ RULE_TYPES = {
              "min_day_pax, dates, weekday, n (default 1 = first qualifying workout; 3 = third one)",
     "month_112": "A 1-12 (posts>=12 AND q>=1) in every calendar month of the window. Params: posts, q",
     "n_in_day": "n workouts in a single day. Params: n, role, ao/aos (optional)",
-    "week_pack": "n different days in one Monday-Sunday week. Params: n, role, ao/aos (optional)",
+    "week_pack": "n workouts in one Monday-Sunday week (two on one day count twice); lands on the last workout of that week. Params: n, role, ao/aos (optional)",
     "distinct_ao": "n different AOs within `days` days. Params: n, days, role",
 }
 
@@ -105,19 +105,21 @@ def rule_n_in_day(att, p, start, end):
 
 
 def rule_week_pack(att, p, start, end):
+    """n workouts (posting or Qing) in one Monday-Sunday week. Every workout counts, so two workouts
+    on the same day are two chances. The achievement lands on the pax's LAST qualifying workout of
+    that week, which is where it competes for the 2-per-workout limit (and where Pick my 2 shows it)."""
     df = _role_filter(att, p.get("role", "any"))
     df = _ao_filter(df, p).sort_values(["date", "event_id"])
     n = int(p.get("n", 6))
     out = []
     for pax, g in df.groupby("pax"):
-        seen = {}
+        weeks = {}
         for r in g.itertuples():
-            wk = r.date - dt.timedelta(days=r.date.weekday())
-            days = seen.setdefault(wk, set())
-            if r.date not in days:
-                days.add(r.date)
-                if len(days) >= n:
-                    out.append((pax, r.date, r.key))
+            weeks.setdefault(r.date - dt.timedelta(days=r.date.weekday()), []).append(r)
+        for rows in weeks.values():
+            if len(rows) >= n:
+                last = rows[-1]
+                out.append((pax, last.date, last.key))
     return out
 
 
