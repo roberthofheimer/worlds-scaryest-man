@@ -325,6 +325,21 @@ class EmptyWindows(unittest.TestCase):
         self.assertEqual([p["name"] for p in out["pax"]], ["A"])
 
 
+class Exclusions(unittest.TestCase):
+    def test_excluded_names_vanish_from_board_form_and_day_counts(self):
+        rows = [("F3 South Cary", "2027-02-01", "e1", "AO", 0), ("A", "2027-02-01", "e1", "AO", 0),
+                ("B", "2027-02-01", "e2", "AO2", 0)]
+        c = cat(dict(id="R1", points=5, rule_type="event", rule_params="ao=AO"),
+                dict(id="R2", points=9, rule_type="event", rule_params="role=any; min_day_pax=2"))
+        res, out = run(att_frame(rows), tabs(c, settings=[["exclude_pax", "f3 south cary | Nobody"]]))
+        self.assertEqual([p["name"] for p in out["pax"]], ["A"])
+        self.assertEqual(sorted(out["form_pax"]), ["A", "B"])
+        self.assertNotIn("R2", {x["id"] for p in out["pax"] for x in p["completed"]})   # only 2 real people that day
+        res, out = run(att_frame(rows), tabs(c))
+        self.assertIn("F3 South Cary", res)                                            # without the setting it is listed
+        self.assertIn("R2", {x["id"] for x in res["B"]["completed"]})                  # 3 people that day counts B in
+
+
 class Ranking(unittest.TestCase):
     def test_ties_share_rank_and_zero_scorers_are_hidden(self):
         rows = [("A", "2027-02-01", "e1", "AO", 0), ("B", "2027-02-01", "e1", "AO", 0), ("C", "2027-02-01", "e2", "ZZ", 0)]

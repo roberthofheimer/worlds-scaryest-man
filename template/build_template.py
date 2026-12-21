@@ -114,6 +114,7 @@ def build(seed_path, out_dir, csv_dir):
         {"key": "season_end", "value": END},
         {"key": "catalog_lock_date", "value": "2027-10-01"},
         {"key": "per_workout_cap", "value": "2"},
+        {"key": "exclude_pax", "value": "F3 South Cary"},      # names that are not real people; separate several with |
     ]
     claims_cols = ["timestamp", "pax", "achievement_id", "achievement_name", "date", "ao", "evidence", "note", "status"]
     picks_cols = ["timestamp", "pax", "date", "ao", "pick1", "pick2", "pick1_name", "pick2_name"]

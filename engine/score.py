@@ -175,6 +175,7 @@ def load_settings(df, today, year=None):
         "season_end": season_end,
         "lock_date": retarget(parse_date(s.get("catalog_lock_date")), year) or dt.date(season_end.year, 10, 1),
         "cap": to_int(s.get("per_workout_cap"), 2) or 2,
+        "exclude": {x.strip().lower() for x in s.get("exclude_pax", "").split("|") if x.strip()},
     }
 
 
@@ -288,8 +289,10 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
     S = load_settings(tabs["Settings"], today, season_year)
     catalog = [c for c in load_catalog(tabs["Catalog"], S, season_year) if c["active"]]
     cat = {c["id"]: c for c in catalog}
-    canon = canon_factory(att)
     warnings = []
+    if S["exclude"]:                                   # Settings > exclude_pax: not real people (e.g. a group account)
+        att = att[~att["pax"].str.strip().str.lower().isin(S["exclude"])]
+    canon = canon_factory(att)
 
     # workout keys per (pax, date)
     keys_on = defaultdict(set)
@@ -328,6 +331,8 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
         pax = canon(r.get("pax", ""))
         aid = str(r.get("achievement_id", "")).strip()
         d = parse_date(r.get("date"))
+        if pax.lower() in S["exclude"]:
+            continue
         if not pax or not aid:
             continue
         entry = {"id": aid, "date": d.isoformat() if d else "", "evidence": r.get("evidence", ""),
