@@ -65,9 +65,11 @@ def classify(col, x):
         return "auto", "event", "ao=Mojo Dojo Casa House; role=attend; max_pax=4", VERIFIED
     notes = ""
     if n == "Complete a 6 pack":
-        return "auto", "week_pack", "n=6; role=any", "6 workouts (post or Q) in a Mon-Sun week; counts on the last workout of the week. Pax can use Pick my 2"
+        return "auto", "week_pack", "n=6; role=any; group=sixpack", "6 workouts (post or Q) in a Mon-Sun week; counts on the last workout of the week. Pax can use Pick my 2"
     elif "6 pack of Qs" in n:
-        return "auto", "week_pack", "n=6; role=q", "6 Qs in a Mon-Sun week; counts on the last Q of the week. Pax can use Pick my 2. Not yet enforced: separate week from the other 6-pack achievement"
+        return "auto", "week_pack", "n=6; role=q; group=sixpack", "6 Qs in a Mon-Sun week; counts on the last Q of the week. Pax can use Pick my 2. group=sixpack: each 6-pack achievement needs its own week"
+    elif n.startswith("Do a six pack + EC"):
+        return "manual", "", "group=sixpack", "Manual (the data has no EC marker). group=sixpack: its week can't also count for another 6-pack achievement"
     elif "8-pack" in n:
         notes = "Could be Auto once the definition of an 8-pack is confirmed"
     elif "starskys" in n:
@@ -217,7 +219,7 @@ def build(seed_path, out_dir, csv_dir):
     for k, v in RULE_TYPES.items():
         rt.append([k, v, "", examples.get(k, "")])
     rt.append([])
-    rt.append(["Filter keys (event, n_in_day, week_pack)", "ao = one AO name | aos = several, separated by | | ao_contains = part of a name | not_ao = exclude AOs | "
+    rt.append(["Filter keys (event, n_in_day, week_pack)", "group = (any row, Auto or Manual) rows sharing a group name each need their own Mon-Sun week for one pax, e.g. group=sixpack | ao = one AO name | aos = several, separated by | | ao_contains = part of a name | not_ao = exclude AOs | "
                "role = attend (posted, did not Q) / q / any | min_pax, max_pax = people at that workout | "
                "min_day_pax = more than this many people posted that day (all AOs) | dates = specific dates, separated by | | "
                "weekday = Mon|Wed | n = which occurrence completes it (3 = the third qualifying workout)"])

@@ -235,6 +235,36 @@ class RuleTypes(unittest.TestCase):
         res, _ = run(att_frame(rows), tabs(c))
         self.assertNotIn("Q", res)
 
+    def _six_pack_cat(self):
+        return cat(dict(id="P6", points=35, rule_type="week_pack", rule_params="n=6; role=any; group=sixpack"),
+                   dict(id="P6Q", points=50, rule_type="week_pack", rule_params="n=6; role=q; group=sixpack"),
+                   dict(id="P6EC", points=40, source="Manual", rule_params="group=sixpack"))
+
+    def test_grouped_six_packs_need_separate_weeks(self):
+        wk1 = [("X", f"2027-03-0{d}", f"x{d}", "A", 1) for d in range(1, 7)]      # one week, six Qs
+        res, _ = run(att_frame(wk1), tabs(self._six_pack_cat()))
+        self.assertEqual(placed(res["X"]), {"P6Q": "2027-03-06"})                  # the higher-point one wins the week
+        wk2 = [("Y", f"2027-03-0{d}", f"y{d}", "A", 1) for d in range(1, 7)] + \
+              [("Y", f"2027-03-{d:02d}", f"z{d}", "A", 0) for d in range(8, 14)]       # a second week with six posts
+        res, _ = run(att_frame(wk2), tabs(self._six_pack_cat()))
+        self.assertEqual(placed(res["Y"]), {"P6Q": "2027-03-06", "P6": "2027-03-13"})
+        self.assertEqual(res["Y"]["points"], 85)
+
+    def test_matching_gives_the_q_week_to_the_q_pack(self):
+        # week 1 has 6 Qs (qualifies for both), week 2 has 6 posts without a Q (only the any-pack)
+        rows = [("M", f"2027-03-0{d}", f"m{d}", "A", 1) for d in range(1, 7)] + \
+               [("M", f"2027-03-{d:02d}", f"n{d}", "A", 0) for d in range(8, 14)]
+        res, _ = run(att_frame(rows), tabs(self._six_pack_cat()))
+        self.assertEqual(set(placed(res["M"])), {"P6Q", "P6"})
+
+    def test_manual_claim_in_the_group_uses_up_its_week(self):
+        wk1 = [("X", f"2027-03-0{d}", f"x{d}", "A", 1) for d in range(1, 7)]
+        claims = [["t", "X", "P6EC", "2027-03-05", "A", "link", "", ""]]
+        res, _ = run(att_frame(wk1), tabs(self._six_pack_cat(), claims))
+        self.assertEqual(set(placed(res["X"])), {"P6Q"})                           # 50 beats 40 for that week
+        st = {c["id"]: c["status"] for c in res["X"]["claims"]}
+        self.assertTrue(st["P6EC"].startswith("needs its own week"))
+
     def test_distinct_ao_window(self):
         rows = [("D", "2027-05-03", "a", "AO1", 0), ("D", "2027-05-05", "b", "AO2", 0), ("D", "2027-05-07", "c", "AO3", 0),
                 ("E", "2027-05-03", "d", "AO1", 0), ("E", "2027-05-12", "e", "AO2", 0), ("E", "2027-05-21", "f", "AO3", 0)]

@@ -54,7 +54,7 @@ A052,Attend a VQ at a South Cary AO,SCary,Attend,10,Manual,2027-01-01,2027-12-31
 A053,Attend a workout at a South Cary AO where an FNG is named,SCary,Attend,15,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
 A054,Q a workout at a South Cary AO where an FNG is named,SCary,Q,25,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now
 A055,Bring your first FNG of 2027,SCary,Grow,40,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
-A056,Complete a 6 pack,SCary,Beast Mode,35,Auto,2027-01-01,2027-12-31,TRUE,week_pack,n=6; role=any,6 workouts (post or Q) in a Mon-Sun week; counts on the last workout of the week. Pax can use Pick my 2
+A056,Complete a 6 pack,SCary,Beast Mode,35,Auto,2027-01-01,2027-12-31,TRUE,week_pack,n=6; role=any; group=sixpack,6 workouts (post or Q) in a Mon-Sun week; counts on the last workout of the week. Pax can use Pick my 2
 A057,Q a workout that uses the Wheel of Pain,SCaryer,1stF Creativity,15,Manual,2027-01-01,2027-12-31,TRUE,,,
 A058,Q a themed workout that creates theme-appropriate strava art,SCaryer,1stF Creativity,20,Manual,2027-01-01,2027-12-31,TRUE,,,
 A059,Q a workout with a theme-appropriate music playlist + post the playlist in the backblast,SCaryer,1stF Creativity,20,Manual,2027-01-01,2027-12-31,TRUE,,,
@@ -68,8 +68,8 @@ A066,Run the 5 mile EC at SWW then post at Swwingers,SCaryer,Beast Mode,15,Manua
 A067,Run or Ruck the Ocho,SCaryer,Beast Mode,15,Manual,2027-01-01,2027-12-31,TRUE,,,
 A068,Post at a workout when it is raining at both the start and end of the main event,SCaryer,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
 A069,Post at a workout when there is snow on the pavement,SCaryer,Beast Mode,20,Manual,2027-01-01,2027-12-31,TRUE,,,Needs weather data; manual for now
-A070,Do a six pack + EC each workout (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,40,Manual,2027-01-01,2027-12-31,TRUE,,,
-A071,Complete a 6 pack of Qs (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,50,Auto,2027-01-01,2027-12-31,TRUE,week_pack,n=6; role=q,6 Qs in a Mon-Sun week; counts on the last Q of the week. Pax can use Pick my 2. Not yet enforced: separate week from the other 6-pack achievement
+A070,Do a six pack + EC each workout (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,40,Manual,2027-01-01,2027-12-31,TRUE,,group=sixpack,Manual (the data has no EC marker). group=sixpack: its week can't also count for another 6-pack achievement
+A071,Complete a 6 pack of Qs (must be completed separately from other 6-pack achievements),SCaryer,Beast Mode,50,Auto,2027-01-01,2027-12-31,TRUE,week_pack,n=6; role=q; group=sixpack,6 Qs in a Mon-Sun week; counts on the last Q of the week. Pax can use Pick my 2. group=sixpack: each 6-pack achievement needs its own week
 A072,Complete a 1-12 every month of the year (enter December date with 1-12 is completed),SCaryer,Beast Mode,150,Auto,2027-01-01,2027-12-31,TRUE,month_112,posts=12; q=1,A month counts when it reaches 12 posts and 1 Q
 A073,Bring your second FNG of 2027,SCaryer,Grow,60,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027
 A074,One of your 2027 FNG's has their VQ,SCaryer,Grow,100,Manual,2027-01-01,2027-12-31,TRUE,,,Needs FNG/VQ flags in the data; manual for now; Year updated for 2027

@@ -73,7 +73,7 @@ Never delete a row someone has earned. Set `active` to FALSE instead.
 | A special event on set dates | `event` | `dates=2027-04-17\|2027-04-24` |
 | A 1-12 every month | `month_112` | `posts=12; q=1` |
 | 4 Qs in a day | `n_in_day` | `n=4; role=q` |
-| 6 workouts in one Mon-Sun week (two on a day count twice; lands on the last one) | `week_pack` | `n=6` (add `role=q` for Qs only) |
+| 6 workouts in one Mon-Sun week (two on a day count twice; lands on the last one) | `week_pack` | `n=6` (add `role=q` for Qs only, `group=sixpack` so each 6-pack achievement needs its own week) |
 | 3 different AOs within 7 days | `distinct_ao` | `n=3; days=7` |
 
 `role`: `attend` = posted without Qing, `q` = Qed, `any` = either. `ao_contains=` matches part of a name.

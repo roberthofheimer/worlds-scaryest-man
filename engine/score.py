@@ -252,6 +252,37 @@ def allocate(occs, points, pins, cap):
     return placed, capped
 
 
+def week_of(d):
+    return (d - dt.timedelta(days=d.weekday())).isoformat()
+
+
+def separate_weeks(by_ach, cat, points):
+    """Achievements that share `group=NAME` in their rule_params must each use a DIFFERENT Monday-Sunday
+    week for one pax ("completed separately"). It is a best-points matching of achievements to weeks.
+    Commissioner awards are never held to it. Returns (by_ach, ids that found no week of their own)."""
+    groups = defaultdict(list)
+    for a in by_ach:
+        g = str(cat[a]["params"].get("group", "")).strip().lower()
+        if g:
+            groups[g].append(a)
+    dropped = set()
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        wocc = {a: [{"date": o["date"], "key": week_of(o["date"]), "src": "auto"} for o in by_ach[a] if o["src"] != "override"]
+                for a in members}
+        wocc = {a: v for a, v in wocc.items() if v}
+        placed, _ = allocate(wocc, points, {}, 1)
+        for a in wocc:
+            if a not in placed:
+                dropped.add(a)
+                by_ach[a] = [o for o in by_ach[a] if o["src"] == "override"]
+            else:
+                wk = placed[a]["key"]
+                by_ach[a] = [o for o in by_ach[a] if o["src"] == "override" or week_of(o["date"]) == wk]
+    return {a: v for a, v in by_ach.items() if v}, dropped
+
+
 # ----------------------------------------------------------------------------- main compute
 def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
     S = load_settings(tabs["Settings"], today, season_year)
@@ -344,8 +375,12 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
         by_ach = {a: [o for o in lst if cat[a]["start"] <= o["date"] <= cat[a]["end"]]
                   for a, lst in by_ach.items() if a in cat and a not in vetoed[pax]}
         by_ach = {a: lst for a, lst in by_ach.items() if lst}
+        by_ach, dropped = separate_weeks(by_ach, cat, points)
         placed, capped = allocate(by_ach, points, pins.get(pax, {}), S["cap"])
         people[pax] = {"occs": by_ach, "placed": placed, "capped": set(capped)}
+        for e in claim_log.get(pax, []):
+            if e["id"] in dropped and e["id"] in cat and e["status"] == "pending":
+                e["status"] = "needs its own week (another " + cat[e["id"]]["params"].get("group", "grouped") + " achievement already uses it)"
         for e in claim_log.get(pax, []):
             o = e.pop("_occ", None)
             if o is None:
