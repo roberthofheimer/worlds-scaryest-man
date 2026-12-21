@@ -2,7 +2,7 @@ name: Refresh results
 
 on:
   schedule:
-    - cron: "17 */2 * * *"          # every 2 hours; edit to taste
+    - cron: "17 9 * * *"            # once a day (09:17 UTC, about 5am Eastern). New logs also trigger a run, see apps_script/Code.gs
   workflow_dispatch:
     inputs:
       check:
@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false      # never cancel a deploy half way; at most one run waits in line
 
 jobs:
   refresh:
@@ -33,7 +33,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     env:
       SHEET_ID: ${{ vars.SHEET_ID }}
-      SEASON_YEAR: ${{ inputs.season_year }}
+      SEASON_YEAR: ${{ inputs.season_year || vars.SEASON_YEAR }}   # optional repo variable SEASON_YEAR=2026 keeps automatic runs on the replay; delete it at launch
       ATTENDANCE_URL: ${{ vars.ATTENDANCE_URL }}      # optional, defaults to the stats site parquet
       COL_PAX: ${{ vars.COL_PAX }}                    # optional column-name overrides
       COL_DATE: ${{ vars.COL_DATE }}

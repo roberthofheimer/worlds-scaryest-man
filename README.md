@@ -97,7 +97,7 @@ An achievement only counts once all year. If it qualifies at several workouts, t
 ## Good to know
 - The sheet and the published `results.json` are readable by anyone with the links. They contain F3 names, scores and the evidence links people paste.
 - The log form can't prove who is submitting. The honor system plus your veto is the safeguard. `SITE_TOKEN` only stops random bots.
-- The refresh runs every 2 hours (edit the cron line in `.github/workflows/refresh.yml`). A new log shows up on the next run.
+- The refresh runs once a day, and again a few minutes after any log, pick or veto (see "Auto refresh" in Code.gs; needs the GH_TOKEN and GH_REPO script properties and one run of installRefreshTrigger). To refresh by hand: Actions > Refresh results > Run workflow.
 - Changing a past season: the engine only needs the sheet and the attendance file, so you can score 2026 by pointing a copy at a 2026 sheet.
 
 ## Try it without any setup

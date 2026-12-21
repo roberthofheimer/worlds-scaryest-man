@@ -34,6 +34,7 @@ function doPost(e) {
     else result = { ok: false, error: "Unknown request." };
 
     if (result.ok) {
+      markDirty_();
       cache.put(rateKey, String(n + 1), 3600);
       if (body.client_id) cache.put("id:" + body.client_id, "1", 600);
     }
@@ -127,5 +128,40 @@ function setStatus_(value) {
   const rows = sh.getActiveRange();
   for (let r = rows.getRow(); r < rows.getRow() + rows.getNumRows(); r++) if (r > 1) sh.getRange(r, col).setValue(value);
 }
-function vetoSelected() { setStatus_("VETO"); }
-function unvetoSelected() { setStatus_(""); }
+function vetoSelected() { setStatus_("VETO"); markDirty_(); flushRefresh(); }
+function unvetoSelected() { setStatus_(""); markDirty_(); flushRefresh(); }
+
+// ---------------------------------------------------------------- refresh the website after changes
+// A claim, a pick or a veto marks the data "dirty". A timer (installed once with installRefreshTrigger)
+// checks every 5 minutes and, if dirty, asks GitHub to run the "Refresh results" workflow. Many logs close
+// together therefore cause ONE run. Needs Script Properties: GH_TOKEN (fine-grained token, Actions: read and
+// write on this repo only) and GH_REPO (like roberthofheimer/worlds-scaryest-man). Optional: GH_WORKFLOW
+// (default refresh.yml), GH_REF (default main). Without GH_TOKEN nothing breaks; the daily run still happens.
+function markDirty_() { try { PropertiesService.getScriptProperties().setProperty("REFRESH_DIRTY", String(Date.now())); } catch (x) {} }
+
+function flushRefresh() {
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty("REFRESH_DIRTY")) return;
+  const token = props.getProperty("GH_TOKEN"), repo = props.getProperty("GH_REPO");
+  if (!token || !repo) return;
+  const wf = props.getProperty("GH_WORKFLOW") || "refresh.yml", ref = props.getProperty("GH_REF") || "main";
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return;
+  try {
+    const resp = UrlFetchApp.fetch("https://api.github.com/repos/" + repo + "/actions/workflows/" + wf + "/dispatches", {
+      method: "post", contentType: "application/json", muteHttpExceptions: true,
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      payload: JSON.stringify({ ref: ref }),
+    });
+    if (resp.getResponseCode() === 204) props.deleteProperty("REFRESH_DIRTY");
+    else console.error("GitHub dispatch failed: " + resp.getResponseCode() + " " + resp.getContentText().slice(0, 300));
+  } finally { lock.releaseLock(); }
+}
+
+// Run this once from the editor (select it in the function drop-down, click Run).
+function installRefreshTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === "flushRefresh") ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger("flushRefresh").timeBased().everyMinutes(5).create();
+}
+// Run this once to test the token: it forces a refresh right now.
+function testRefreshNow() { markDirty_(); flushRefresh(); }

@@ -84,3 +84,15 @@ textarea{min-height:70px}
 .ok{color:var(--good)}.no{color:var(--bad)}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.selects select{width:100%;font:600 14px var(--sans);padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tick-ok{color:var(--good);font-weight:700}
+.crow{margin:0 0 12px}
+.ctop{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.ctop .cn{font-weight:600}.ctop .cv{color:var(--muted);font-size:13px;white-space:nowrap}
+.ctrack{position:relative;height:12px;border-radius:6px;background:var(--chip);margin-top:5px}
+.ctrack i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--accent)}
+.ctrack b{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1px;border-radius:2px;background:var(--ink)}
+.key{display:inline-block;vertical-align:middle;margin-right:2px}
+.key.you{width:14px;height:8px;border-radius:4px;background:var(--accent)}
+.key.tick{width:3px;height:14px;border-radius:2px;background:var(--ink);margin-left:8px}
