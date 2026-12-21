@@ -2,7 +2,8 @@
 window.SCARYEST = {
   // Web app URL from Apps Script -> Deploy -> New deployment (ends in /exec). Leave "" until you have it.
   APPS_SCRIPT_URL: "",
-  // Optional shared secret. Must equal the SITE_TOKEN script property in Apps Script. Stops drive-by posts.
+APPS_SCRIPT_URL: "https://script.google.com/macros/s/XXXX/exec",
+LOG_TOKEN: "scary-man-7a4ea5vlkwja",   // same value as SITE_TOKEN, or "" if you skipped Part B
   LOG_TOKEN: "",
   RESULTS_URL: "data/results.json",
 };
