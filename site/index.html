@@ -74,7 +74,7 @@
         h("div", { class: "nm" }, p.name, p.rank > 1 ? h("span", { class: "gap", text: "-" + fmt(leader - p.points) }) : null),
         h("div", { class: "bar" }, h("i", { style: "width:" + (leader ? (100 * p.points / leader).toFixed(1) : 0) + "%" }))),
       h("div", {}, h("div", { class: "pts", text: fmt(p.points) }),
-        p.bonus_points ? h("span", { class: "split", text: fmt(p.base_points) + " + " + fmt(p.bonus_points) + " bonus" }) : null)));
+        (p.bonus_points || p.adjustment_points) ? h("span", { class: "split", text: fmt(p.base_points) + (p.bonus_points ? " + " + fmt(p.bonus_points) + " bonus" : "") + (p.adjustment_points ? (p.adjustment_points < 0 ? " - " : " + ") + fmt(Math.abs(p.adjustment_points)) + (p.adjustment_points < 0 ? " penalty" : " adj.") : "") }) : null)));
   });
 
   // ---------------------------------------------------------------- individual results
@@ -129,7 +129,17 @@
     body.append(h("div", { class: "card" },
       h("div", { class: "row", style: "border:0;padding:0" }, h("span", { text: "Achievements completed" }), h("span", { class: "r", text: done + " / " + total })),
       h("div", { class: "progress" }, h("i", { style: "width:" + (100 * done / total).toFixed(1) + "%" })),
-      h("div", { class: "note", text: fmt(p.base_points) + " from achievements" + (p.bonus_points ? " + " + fmt(p.bonus_points) + " from bonuses" : "") })));
+      h("div", { class: "note", text: fmt(p.base_points) + " from achievements" + (p.bonus_points ? " + " + fmt(p.bonus_points) + " from bonuses" : "") +
+        (p.adjustment_points ? (p.adjustment_points < 0 ? " - " : " + ") + fmt(Math.abs(p.adjustment_points)) + (p.adjustment_points < 0 ? " in penalties" : " in adjustments") : "") })));
+
+    // adjustments (penalties and extra points assessed by the commissioner)
+    if (p.adjustments && p.adjustments.length) {
+      const ac = h("div", { class: "card" });
+      p.adjustments.forEach((a) => ac.append(h("div", { class: "row" },
+        h("div", { class: "l" }, a.name, h("span", { class: "meta", text: fmtDate(a.date) })),
+        h("div", { class: "r " + (a.points < 0 ? "neg" : "ok"), text: (a.points < 0 ? "-" : "+") + fmt(Math.abs(a.points)) }))));
+      body.append(h("h2", { text: "Adjustments" }), ac);
+    }
 
     // bonuses
     if (p.bonuses.length) {

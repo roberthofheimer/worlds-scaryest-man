@@ -118,6 +118,8 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu("SCaryest")
     .addItem("Veto the selected claim", "vetoSelected")
     .addItem("Un-veto the selected claim", "unvetoSelected")
+    .addSeparator()
+    .addItem("Add a penalty or adjustment...", "adjustmentDialog")
     .addToUi();
 }
 function setStatus_(value) {
@@ -165,3 +167,61 @@ function installRefreshTrigger() {
 }
 // Run this once to test the token: it forces a refresh right now.
 function testRefreshNow() { markDirty_(); flushRefresh(); }
+
+
+// ---------------------------------------------------------------- penalties / adjustments (commissioner only)
+// Menu: SCaryest > Add a penalty or adjustment... Pick the pax, type the points (negative = penalty) and the
+// name to show on their Individual Results. It appends a row to the Adjustments tab and refreshes the site.
+// The pax list comes from your published results.json. Set Script Property RESULTS_URL to
+// https://<you>.github.io/<repo>/data/results.json (otherwise type the name, spelled as on the leaderboard).
+const ADJ_COLS = ["pax", "achievement_name", "points", "date", "note", "added"];
+
+function adjustmentPaxNames_() {
+  const url = PropertiesService.getScriptProperties().getProperty("RESULTS_URL");
+  if (!url) return [];
+  try {
+    const j = JSON.parse(UrlFetchApp.fetch(url, { muteHttpExceptions: true }).getContentText());
+    return (j.form_pax || []).map(String);
+  } catch (e) { return []; }
+}
+
+function adjustmentDialog() {
+  const names = adjustmentPaxNames_();
+  const html =
+    '<style>body{font:14px Arial,sans-serif;margin:14px}label{display:block;margin:10px 0 3px;font-weight:bold}' +
+    'input,textarea{width:100%;box-sizing:border-box;padding:7px;font:14px Arial}button{margin-top:14px;padding:9px 16px;font-size:14px}' +
+    '#msg{margin-top:10px;color:#a00}small{color:#666}</style>' +
+    '<label>Pax</label><input id="pax" list="names" autocomplete="off" placeholder="Start typing a name...">' +
+    '<datalist id="names"></datalist>' +
+    '<label>Points <small>(negative = penalty, positive = extra points)</small></label><input id="pts" type="number" step="1" placeholder="-10">' +
+    '<label>Name to show on their results</label><input id="name" maxlength="120" placeholder="Late to the 5K">' +
+    '<label>Date</label><input id="date" type="date">' +
+    '<label>Private note <small>(stays in the sheet, not on the website)</small></label><textarea id="note" rows="2"></textarea>' +
+    '<button id="go" onclick="go()">Add</button> <button onclick="google.script.host.close()">Cancel</button><div id="msg"></div>' +
+    '<script>var NAMES=' + JSON.stringify(names).replace(/</g, "\\u003c") + ';' +
+    'var dl=document.getElementById("names");NAMES.forEach(function(n){var o=document.createElement("option");o.value=n;dl.appendChild(o);});' +
+    'var t=new Date();document.getElementById("date").value=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);' +
+    'function g(i){return document.getElementById(i).value;}function go(){var m=document.getElementById("msg");m.textContent="";var b=document.getElementById("go");b.disabled=true;' +
+    'google.script.run.withSuccessHandler(function(r){if(r.ok){google.script.host.close();}else{m.textContent=r.error;b.disabled=false;}})' +
+    '.withFailureHandler(function(e){m.textContent=e.message;b.disabled=false;})' +
+    '.addAdjustment({pax:g("pax"),name:g("name"),points:g("pts"),date:g("date"),note:g("note")});}</script>';
+  SpreadsheetApp.getUi().showModalDialog(HtmlService.createHtmlOutput(html).setWidth(420).setHeight(470), "Add a penalty or adjustment");
+}
+
+function addAdjustment(o) {
+  const pax = clean_(o.pax, 60), name = clean_(o.name, 120);
+  const pts = Number(String(o.points || "").trim());
+  if (!pax) return { ok: false, error: "Choose a pax." };
+  if (!name) return { ok: false, error: "Type the name to show on their results." };
+  if (!isFinite(pts) || pts === 0 || String(o.points).trim() === "") return { ok: false, error: "Points must be a number other than 0." };
+  const names = adjustmentPaxNames_();
+  if (names.length && names.map(function (n) { return n.toLowerCase(); }).indexOf(pax.toLowerCase()) < 0)
+    return { ok: false, error: "'" + pax + "' isn't a name on the leaderboard list. Pick one from the suggestions." };
+  if (o.date && !parseIso_(o.date)) return { ok: false, error: "Enter a valid date." };
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName("Adjustments");
+  if (!sh) { sh = ss.insertSheet("Adjustments"); sh.appendRow(ADJ_COLS); sh.setFrozenRows(1); }
+  append_(sh, [pax, name, Math.round(pts), o.date || "", clean_(o.note, 300), stamp_()], [4]);
+  markDirty_(); flushRefresh();
+  return { ok: true };
+}

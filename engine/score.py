@@ -2,7 +2,7 @@
 """World's SCaryest Man scoring engine.
 
 Reads   : attendance data (parquet/csv), plus the Google Sheet tabs
-          Catalog, Claims, Picks, Overrides, Bonuses, Settings
+          Catalog, Claims, Picks, Overrides, Adjustments, Bonuses, Settings
 Writes  : site/data/results.json   (the Results and Log pages read this)
 
 Usage:
@@ -35,7 +35,7 @@ import pandas as pd
 from . import rules as R
 
 ATTENDANCE_URL = "https://f3southcary.com/stats/data/attendance.parquet"
-SHEET_TABS = ["Catalog", "Claims", "Picks", "Overrides", "Bonuses", "Settings"]
+SHEET_TABS = ["Catalog", "Claims", "Picks", "Overrides", "Adjustments", "Bonuses", "Settings"]
 
 
 # ----------------------------------------------------------------------------- small helpers
@@ -406,6 +406,34 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
             if e["id"] in vetoed[pax] and e["status"] in ("pending",):
                 e["status"] = "vetoed"
 
+    # ---- adjustments (penalties, or extra points): pax, achievement_name, points (+/-), date, note
+    adjust = defaultdict(list)
+    adj_df = tabs.get("Adjustments")
+    if adj_df is not None and len(adj_df):
+        if not {"pax", "points"} <= set(adj_df.columns):
+            warnings.append("Adjustments tab needs the columns pax, achievement_name, points, date (ignored)")
+        else:
+            known = {n.lower(): n for n in att["pax"].unique()}
+            for i, r in enumerate(adj_df.to_dict("records")):
+                raw = str(r.get("pax", "")).strip()
+                if not raw:
+                    continue
+                pax = canon(raw)
+                if pax.lower() in S["exclude"]:
+                    continue
+                try:
+                    pts = int(float(str(r.get("points", "")).replace(",", "").replace("+", "").strip()))
+                except ValueError:
+                    warnings.append(f"Adjustments row {i + 2}: points '{r.get('points')}' is not a number (skipped)")
+                    continue
+                if pax.lower() not in known:
+                    close = difflib.get_close_matches(pax, list(known.values()), n=1)
+                    warnings.append(f"Adjustments row {i + 2}: '{raw}' is not in the attendance data" + (f" (did you mean '{close[0]}'?)" if close else ""))
+                d = parse_date(r.get("date")) or today
+                label = str(r.get("achievement_name", "") or r.get("name", "") or r.get("label", "")).strip() or "Adjustment"
+                adjust[pax].append({"name": label, "points": pts, "date": d.isoformat()})
+                people.setdefault(pax, {"occs": {}, "placed": {}, "capped": set()})
+
     # ---- bonuses
     bonus_defs = []
     for r in tabs["Bonuses"].to_dict("records") if len(tabs["Bonuses"]) else []:
@@ -446,8 +474,10 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
             bonus_pts += earned
             bonus_rows.append({"id": b["id"], "label": b["label"], "done": done, "total": len(b["members"]),
                                "points": b["points"], "first_points": b["first_points"], "earned": earned})
-        total = base + bonus_pts
-        if total <= 0:
+        adj_rows = sorted(adjust.get(pax, []), key=lambda x: x["date"])
+        adj_pts = sum(a["points"] for a in adj_rows)
+        total = base + bonus_pts + adj_pts
+        if base + bonus_pts <= 0 and not adj_rows:
             continue
         completed = [{"id": a, "name": cat[a]["name"], "tier": cat[a]["tier"], "category": cat[a]["category"],
                       "points": cat[a]["points"], "date": o["date"].isoformat(), "source": o["src"]}
@@ -492,6 +522,7 @@ def compute(att, has_ao, tabs, today, verbose=False, season_year=None):
             })
         crowded.sort(key=lambda x: x["date"], reverse=True)
         results.append({"name": pax, "points": total, "base_points": base, "bonus_points": bonus_pts,
+                        "adjustment_points": adj_pts, "adjustments": adj_rows,
                         "completed": completed, "incomplete": incomplete, "bonuses": bonus_rows,
                         "crowded": crowded, "claims": claim_log.get(pax, [])})
 

@@ -340,6 +340,35 @@ class Exclusions(unittest.TestCase):
         self.assertIn("R2", {x["id"] for x in res["B"]["completed"]})                  # 3 people that day counts B in
 
 
+class Adjustments(unittest.TestCase):
+    def _t(self, adj):
+        rows = [("A", "2027-02-01", "e1", "AO", 0), ("B", "2027-02-01", "e1", "AO", 0)]
+        c = cat(dict(id="R1", points=20, rule_type="event", rule_params="ao=AO"))
+        t = tabs(c)
+        t["Adjustments"] = tab(["pax", "achievement_name", "points", "date", "note"], adj)
+        return run(att_frame(rows), t)
+
+    def test_penalty_and_bonus_change_points_and_show_up(self):
+        res, out = self._t([["a", "Missed the picnic cleanup", "-15", "2027-03-01", "private"],
+                            ["A", "Helped set up", "+5", "2027-03-02", ""]])
+        a = res["A"]
+        self.assertEqual(a["points"], 20 - 15 + 5)
+        self.assertEqual(a["base_points"], 20)
+        self.assertEqual(a["adjustment_points"], -10)
+        self.assertEqual([(x["name"], x["points"]) for x in a["adjustments"]],
+                         [("Missed the picnic cleanup", -15), ("Helped set up", 5)])
+        self.assertNotIn("private", str(a))                                   # notes stay in the sheet
+        self.assertEqual([p["name"] for p in out["pax"]], ["B", "A"])          # B now leads
+        self.assertEqual(res["B"]["adjustments"], [])
+
+    def test_a_pax_with_only_an_adjustment_is_listed_and_bad_rows_warn(self):
+        res, out = self._t([["B", "x", "oops", "", ""], ["Zed", "Late fee", "-5", "2027-04-01", ""]])
+        self.assertEqual(res["Zed"]["points"], -5)
+        self.assertEqual(res["B"]["points"], 20)
+        self.assertTrue(any("not a number" in w for w in out["warnings"]))
+        self.assertTrue(any("'Zed' is not in the attendance data" in w for w in out["warnings"]))
+
+
 class Ranking(unittest.TestCase):
     def test_ties_share_rank_and_zero_scorers_are_hidden(self):
         rows = [("A", "2027-02-01", "e1", "AO", 0), ("B", "2027-02-01", "e1", "AO", 0), ("C", "2027-02-01", "e2", "ZZ", 0)]

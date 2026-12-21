@@ -87,6 +87,7 @@ An achievement only counts once all year. If it qualifies at several workouts, t
 ### Vetoes and overrides
 - **Veto one logged claim:** in **Claims**, type `VETO` in its `status` cell (or select the row and use the **SCaryest** menu).
 - **Veto any achievement for a PAX** (including automatic ones) or **award one by hand:** add a row in **Overrides** (`pax`, `achievement_id`, `veto` or `award`, `date`, `note`). Awards ignore the 2-per-workout limit.
+- **Penalties and extra points:** in the Sheet use the menu **SCaryest > Add a penalty or adjustment...** (pick the pax, enter points, negative = penalty, and the name shown on their Individual Results). It adds a row to the **Adjustments** tab (`pax`, `achievement_name`, `points`, `date`, `note`). You can also edit or delete those rows by hand. The note stays in the sheet and is not shown on the website. Set the Script Property `RESULTS_URL` (your site's `data/results.json` address) so the dialog can list pax names.
 - Changes show up at the next refresh. To refresh now: **Actions > Refresh results > Run workflow**.
 
 ### Bonuses

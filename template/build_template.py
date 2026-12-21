@@ -135,6 +135,8 @@ def build(seed_path, out_dir, csv_dir):
     write_csv("Claims", claims_cols, [])
     write_csv("Picks", picks_cols, [])
     write_csv("Overrides", over_cols, [])
+    adj_cols = ["pax", "achievement_name", "points", "date", "note", "added"]
+    write_csv("Adjustments", adj_cols, [])
 
     # ---------------- workbook
     wb = Workbook()
@@ -204,6 +206,7 @@ def build(seed_path, out_dir, csv_dir):
     dva = DataValidation(type="list", formula1='"veto,award"', allow_blank=False)
     ov.add_data_validation(dva)
     dva.add("C2:C1000")
+    sheet("Adjustments", adj_cols, [], [20, 40, 8, 12, 40, 20])
     sheet("Bonuses", ["id", "label", "scope", "match", "points", "first_points"], bonuses, [6, 44, 10, 16, 8, 12])
     sheet("Settings", ["key", "value"], settings, [22, 30])
     rt = wb.create_sheet("Rule types")
